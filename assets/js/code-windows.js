@@ -1,8 +1,30 @@
 (() => {
   const icons = {
     python: 'fab fa-python', javascript: 'fab fa-js', html: 'fab fa-html5',
-    http: 'fas fa-globe', json: 'fas fa-code', text: 'fas fa-align-left'
+    http: 'fas fa-globe', json: 'fas fa-code', text: 'fas fa-align-left',
+    php: 'fab fa-php', xml: 'fas fa-code', sql: 'fas fa-database',
+    bash: 'fas fa-terminal', powershell: 'fas fa-terminal'
   };
+
+  // Only inspect author-marked input lines. A copied command must not include
+  // its prompt, even when Rouge split the prompt into several colored tokens.
+  function markInput(row, defaultPrompt) {
+    const prompt = row.textContent.match(
+      /^(?:❯|\$|PS>|└─[$#]|\[~\]\$|(?:\([\w.-]+\) )?[\w.@-]+:\S*[$#]|sqlite>| +\.\.\.>) /
+    )?.[0];
+    row.classList.add('command');
+    row.dataset.prefix = prompt ? prompt.trimEnd() : defaultPrompt;
+    if (row.dataset.prefix.length > 1) row.classList.add('with-context');
+    if (!prompt) return;
+
+    let left = prompt.length;
+    for (const token of row.childNodes) {
+      const length = token.textContent.length;
+      token.textContent = token.textContent.slice(left);
+      left -= length;
+      if (left <= 0) break;
+    }
+  }
 
   // Rouge may color a token across multiple lines. Keep the token classes
   // on each fragment so wrapped lines stay aligned with a single gutter.
@@ -101,7 +123,8 @@
     actions.append(wrapping);
     header.prepend(controls);
     header.insertBefore(actions, copy);
-    reset();
+    wrap(true);
+    fold(false);
   }
 
   function enhance(header) {
@@ -120,8 +143,11 @@
     if (!rows.length || [...commands].some(n => !rows[n - 1])) return;
 
     let title = box.dataset.label || label.dataset.labelText;
-    if (terminal) title = ps ? 'PowerShell' : 'Bash';
-    if (http) title = pre.textContent.startsWith('HTTP/') ? 'HTTP response' : 'HTTP request';
+    if (!box.dataset.label && !box.hasAttribute('file')) {
+      if (ps) title = 'PowerShell';
+      else if (terminal) title = 'Bash';
+      else if (http) title = pre.textContent.trimStart().startsWith('HTTP/') ? 'HTTP response' : 'HTTP request';
+    }
     label.dataset.labelText = title;
     label.title = title;
     label.querySelector('i').className = (terminal ? 'fas fa-terminal' : icons[language] || 'fas fa-code') + ' fa-fw';
@@ -131,13 +157,7 @@
     rows.forEach((row, index) => {
       row.className = 'code-line';
       if (commands.has(index + 1)) {
-        row.classList.add('command');
-        row.dataset.prefix = ps ? 'PS>' : '$';
-        // Only marked commands get a prompt. Never strip output or shell variables.
-        const first = row.firstChild;
-        if (first?.nodeType === Node.TEXT_NODE) {
-          first.data = first.data.replace(/^(?:❯|\$|PS>) /, '');
-        }
+        markInput(row, ps ? 'PS>' : title === 'SQLite' ? 'sqlite>' : '$');
         input.push(row.textContent);
       } else if (!terminal) {
         row.dataset.prefix = String(index + 1);

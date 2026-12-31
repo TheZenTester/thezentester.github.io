@@ -3,7 +3,6 @@ title: 2024 Holiday Hack Challenge - Act III
 date: 2025-01-04 05:00:40 -0800
 last_modified_at: 2025-01-04 05:00:40 -0800
 render_with_liquid: false
-code_windows: true
 description: The conclusive Act to the 2024 Holiday Hack Challenge! Hack Web Apps, Analyze Log Files, and Analyze/Deactivate Ransomware!
 image:
   path: /content/images/2024/12/banner.png

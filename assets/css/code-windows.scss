@@ -171,7 +171,13 @@ article .content div.code-window {
         font-weight: 700;
         width: auto;
       }
-      &[data-prefix='PS>'] { padding-left: 4ch; }
+      &.with-context {
+        padding-left: 0;
+        &::before {
+          position: static;
+          margin-right: 1ch;
+        }
+      }
     }
     &.command + :not(.command) { margin-top: .45rem; }
   }
