@@ -1,0 +1,96 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require 'fileutils'
+require 'json'
+require 'yaml'
+
+Dir.chdir(File.expand_path('..', __dir__))
+
+USAGE = <<~TEXT
+  ./tools/post new "Post title"    Create a private draft and image folder
+  ./tools/post preview             Preview all drafts on http://127.0.0.1:4001
+  ./tools/post promote <slug>      Move one draft and its images into the site
+TEXT
+
+def check_slug(slug)
+  abort 'Use a slug with letters, numbers and single hyphens.' unless slug.match?(/\A[a-z0-9]+(-[a-z0-9]+)*\z/)
+  abort "A post with this slug already exists: #{slug}" if Dir.glob("_posts/????-??-??-#{slug}.*").any?
+  abort "Image folder already exists: #{slug}" if File.exist?("assets/img/posts/#{slug}")
+end
+
+def new_draft(title)
+  slug = title.unicode_normalize(:nfkd).gsub(/\p{Mn}|['’]/, '').downcase.scan(/[a-z0-9]+/).join('-')
+  check_slug(slug)
+  path = "_drafts/#{slug}.md"
+  images = "_draft_media/#{slug}"
+  abort "Draft already exists: #{slug}" if File.exist?(path) || File.exist?(images)
+
+  FileUtils.mkdir_p('_drafts')
+  FileUtils.mkdir_p(images)
+  File.open(path, 'wx') do |file|
+    file.write <<~MARKDOWN
+      ---
+      title: #{title.to_json}
+      author: thezentester
+      categories: [] # Pick one of CTFs, Guides, Personal or Reviews
+      tags: [] # Subjects or series, e.g. [Active Directory, Kerberos]
+      # description: A short summary for the post list
+      media_subpath: /#{images}
+      # image: cover.png
+      render_with_liquid: false
+      ---
+
+    MARKDOWN
+  end
+  puts "Draft: #{path}", "Images: #{images}/", 'Preview: ./tools/post preview',
+       "When ready: ./tools/post promote #{slug}"
+end
+
+def promote(slug)
+  check_slug(slug)
+  path = "_drafts/#{slug}.md"
+  abort "No draft at #{path}" unless File.file?(path)
+  draft = File.read(path)
+  parts = draft.match(/\A---\r?\n(.*?)^---[ \t]*\r?\n(.*)\z/m)
+  abort 'Expected YAML front matter between two --- lines.' unless parts
+  header, body = parts.captures
+  data = YAML.safe_load(header)
+  abort 'Add a title and some content first.' unless data.is_a?(Hash) && !data['title'].to_s.strip.empty? && !body.strip.empty?
+
+  source = "_draft_media/#{slug}"
+  target = "assets/img/posts/#{slug}"
+  abort "Expected media_subpath: /#{source}" unless data['media_subpath'] == "/#{source}"
+  header.sub!(/^media_subpath:.*$/, "media_subpath: /#{target}")
+  ENV['TZ'] = YAML.safe_load_file('_config.yml').fetch('timezone')
+  now = Time.now
+  post = "_posts/#{now.strftime('%F')}-#{slug}.md"
+  abort 'Remove the draft date. Promotion sets it automatically.' if data.key?('date')
+  File.open(post, 'wx') do |file|
+    file.write("---\ndate: #{now.strftime('%F %T %z')}\n#{header}---\n#{body}")
+  end
+  if Dir.exist?(source)
+    FileUtils.mkdir_p(File.dirname(target))
+    File.rename(source, target)
+  end
+  File.delete(path)
+  puts "Ready for review: #{post}", 'Run ./tools/test.sh before committing. Nothing has been pushed.'
+end
+
+begin
+  case ARGV
+  in ['new', title]
+    new_draft(title)
+  in ['preview']
+    exec({'JEKYLL_ENV' => 'development'}, 'bundle', 'exec', 'jekyll', 'serve',
+         '--config', '_config.yml,tools/drafts.yml', '--livereload', '--livereload-port', '35730')
+  in ['promote', slug]
+    promote(slug)
+  in ['--help'] | ['-h']
+    puts USAGE
+  else
+    abort USAGE
+  end
+rescue Psych::Exception, SystemCallError => e
+  abort e.message
+end

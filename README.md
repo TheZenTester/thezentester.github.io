@@ -1,35 +1,59 @@
-# Chirpy Starter
+# The Zen Tester
 
-[![Gem Version](https://img.shields.io/gem/v/jekyll-theme-chirpy)][gem]&nbsp;
-[![GitHub license](https://img.shields.io/github/license/cotes2020/chirpy-starter.svg?color=blue)][mit]
+[thezentester.com](https://thezentester.com) runs Jekyll with the Chirpy theme.
+Use Ruby 3.3 and run `bundle install` from the repository root. With mise, set
+`ruby = "3.3"` under `[tools]` in your local `.mise.local.toml`.
+Check `ruby -v` before installing gems.
 
-When installing the [**Chirpy**][chirpy] theme through [RubyGems.org][gem], Jekyll can only read files in the folders
-`_data`, `_layouts`, `_includes`, `_sass` and `assets`, as well as a small part of options of the `_config.yml` file
-from the theme's gem. If you have ever installed this theme gem, you can use the command
-`bundle info --path jekyll-theme-chirpy` to locate these files.
+## Write a post
 
-The Jekyll team claims that this is to leave the ball in the user’s court, but this also results in users not being
-able to enjoy the out-of-the-box experience when using feature-rich themes.
-
-To fully use all the features of **Chirpy**, you need to copy the other critical files from the theme's gem to your
-Jekyll site. The following is a list of targets:
-
-```shell
-.
-├── _config.yml
-├── _plugins
-├── _tabs
-└── index.html
+```bash
+./tools/post new "Building My Home Lab"
 ```
 
-To save you time, and also in case you lose some files while copying, we extract those files/configurations of the
-latest version of the **Chirpy** theme and the [CD][CD] workflow to here, so that you can start writing in minutes.
+Edit `_drafts/building-my-home-lab.md`. Keep the filename and `media_subpath`
+as generated. You can change the title without changing the URL.
 
-## Usage
+- Pick one category for the kind of post. Use `CTFs` for challenge walkthroughs,
+  `Guides` for tutorials and explainers, `Personal` for career stories, or
+  `Reviews` for courses, labs and exams.
+- Use [tags](https://thezentester.com/tags/) for subjects and series. For example,
+  `categories: [Guides]` and `tags: [Active Directory, Kerberos]`.
+  Use `Certifications` for exam experiences and reviews. Tag study tips with
+  the specific exam or course instead.
+- Put screenshots and GIFs in `_draft_media/building-my-home-lab/` and use
+  `![Network layout](network.png)` in the post. Use `image: cover.png` for a cover.
+- Leave the date out until promotion. Archives groups posts by publication year.
 
-Check out the [theme's docs](https://github.com/cotes2020/jekyll-theme-chirpy/wiki).
+### Preview locally
 
-### Code windows
+```bash
+./tools/post preview
+```
+
+Open [localhost on port 4001](http://127.0.0.1:4001/) to see all local drafts
+with live reload. Stop the server with Ctrl+C. Drafts, draft images and the
+preview output are ignored by Git and excluded from normal builds. Keep a
+separate backup of work in progress.
+
+### Prepare for publication
+
+```bash
+./tools/post promote building-my-home-lab
+./tools/test.sh
+git status --short
+```
+
+Promotion dates the post in Pacific time, moves it into `_posts/`, and moves
+the **entire** image folder into `assets/img/posts/building-my-home-lab/`.
+Remove unused or private images first. The post URL will be
+`/posts/building-my-home-lab/`. Review the files before committing.
+
+Use Conventional Commits such as `feat(posts): publish home lab guide`.
+Pull requests run the build and internal link checks. A push to `main`
+deploys through GitHub Pages. The preview and promotion commands never push.
+
+## Code windows
 
 Fenced blocks get window controls and line wrapping automatically. Use a language
 such as `python`, `javascript` or `http` for highlighting. HTTP requests and
@@ -53,15 +77,14 @@ Use `powershell` for a PowerShell prompt. For a complete transcript or other
 plain text, use `{: data-label="Output" }` without `data-commands`. Set
 `code_windows: false` in a post's front matter to keep Chirpy's original controls.
 
-## Contributing
+## Site maintenance
 
-This repository is automatically updated with new releases from the theme repository. If you encounter any issues or want to contribute to its improvement, please visit the [theme repository][chirpy] to provide feedback.
+- The [Archives](https://thezentester.com/archives/) timeline and expandable
+  [Categories](https://thezentester.com/categories/) lists come from
+  `_layouts/`. Legacy tag redirects live in `tags/`.
+- For a preview without drafts, use `./tools/run.sh` on port 4000.
+- Dependabot checks Bundler and GitHub Actions weekly. Review the dependency
+  diff and build results before merging. Verify the [deployment](https://github.com/TheZenTester/thezentester.github.io/actions)
+  after merging changes to the Pages workflow.
 
-## License
-
-This work is published under [MIT][mit] License.
-
-[gem]: https://rubygems.org/gems/jekyll-theme-chirpy
-[chirpy]: https://github.com/cotes2020/jekyll-theme-chirpy/
-[CD]: https://en.wikipedia.org/wiki/Continuous_deployment
-[mit]: https://github.com/cotes2020/chirpy-starter/blob/master/LICENSE
+[MIT license](LICENSE) · [Chirpy](https://github.com/cotes2020/jekyll-theme-chirpy)

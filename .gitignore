@@ -24,3 +24,8 @@ package-lock.json
 # Misc
 _sass/vendors
 assets/js/dist
+
+# Local writing and preview
+/_drafts/
+/_draft_media/
+/_site-drafts/
