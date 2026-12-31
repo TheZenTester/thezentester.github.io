@@ -1,0 +1,10 @@
+{% comment %}
+  Chirpy clears its saved theme when a reader selects System. Remember the
+  first visit separately so that choice survives navigation and reloads.
+{% endcomment %}
+<script>
+  if (window.Theme?.isToggleable && !localStorage.getItem('zt-theme-initialized')) {
+    if (Theme.isSystemTheme) Theme.update(Theme.Mode.DARK);
+    localStorage.setItem('zt-theme-initialized', '1');
+  }
+</script>
