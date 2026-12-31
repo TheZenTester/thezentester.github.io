@@ -3,6 +3,10 @@
 # Import the theme
 theme: jekyll-theme-chirpy
 
+# Keep the original Ghost article URLs working.
+plugins:
+  - jekyll-redirect-from
+
 # The language of the webpage › http://www.lingoes.net/en/translator/langcode.htm
 # If it has the same name as one of the files in folder `_data/locales`, the layout language will also be changed,
 # otherwise, the layout language will use the default value of 'en'.
@@ -34,12 +38,12 @@ twitter:
 social:
   # Change to your full name.
   # It will be displayed as the default author of the posts and the copyright owner in the Footer
-  name: thezentster
-  email: thezentester@proton.shortname # change to your email address
+  name: thezentester
+  email: thezentester@proton.me
   links:
     # The first element serves as the copyright owner's link
-    - https://twitter.com/TheZenTester # change to your Twitter homepage
-    - https://github.com/TheZenTester # change to your GitHub homepage
+    - https://x.com/TheZenTester
+    - https://github.com/TheZenTester
     # Uncomment below to add more social links
     # - https://www.facebook.com/username
     # - https://www.linkedin.com/in/username
@@ -98,7 +102,7 @@ theme_mode: dark # [light | dark]
 cdn:
 
 # the avatar on sidebar, support local or CORS resources
-avatar: '_site/assets/img/favicons/favicon.ico'
+avatar: '/assets/img/favicons/favicon.ico'
 
 # The URL of the site-wide social preview image used in SEO `og:image` meta tag.
 # It can be overridden by a customized `page.image` in front matter.

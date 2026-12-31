@@ -2,14 +2,14 @@
 
 - type: github
   icon: "fab fa-github"
-  url: "https://www.github.com/TheZenTester"
 
-- type: twitter
+- type: x
   icon: "fa-brands fa-x-twitter"
+  url: "https://x.com/TheZenTester"
 
 - type: email
   icon: "fas fa-envelope"
-  noblank: true # open link in current tab
+  noblank: true
 
 - type: rss
   icon: "fas fa-rss"

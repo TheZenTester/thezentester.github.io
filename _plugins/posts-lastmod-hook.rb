@@ -3,6 +3,8 @@
 # Check for changed posts
 
 Jekyll::Hooks.register :posts, :post_init do |post|
+  # Imported posts already carry the original publication's modification date.
+  next if post.data['last_modified_at']
 
   commit_num = `git rev-list --count HEAD "#{ post.path }"`
 
