@@ -118,7 +118,6 @@
   // Override Chirpy's fixed hover colors and backgrounds.
   #post-list .card:hover .card-title,
   .content a:not(.img-link):hover,
-  #archives a:hover,
   #access-lastmod a:hover {
     color: var(--zt-lime) !important;
     border-bottom-color: currentColor;
@@ -129,13 +128,187 @@
     color: var(--zt-pink) !important;
   }
 
-  #archives li:nth-child(odd) {
-    background-image: linear-gradient(90deg, transparent, var(--card-bg) 15% 85%, transparent);
-  }
-
   .highlight,
   .highlight .w {
     background-color: var(--highlight-bg-color);
     color: var(--code-color);
+  }
+}
+
+// Archives
+.content .post-timeline {
+  --rail: 4.75rem;
+  --marker: var(--zt-pink, #9635ad);
+
+  nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .45rem;
+
+    span {
+      margin-right: auto;
+      color: var(--text-muted-color);
+    }
+
+    a {
+      padding: .25rem .7rem;
+      background: var(--card-bg);
+      border: 1px solid var(--main-border-color);
+      border-radius: .5rem;
+      font-size: .93rem;
+      font-weight: 600;
+
+      &:hover, &:focus-visible {
+        border-color: var(--link-color);
+        background: var(--card-hover-bg);
+      }
+    }
+  }
+
+  section { scroll-margin-top: 5rem; }
+
+  h2, li {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    align-items: baseline;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: var(--rail);
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px var(--main-bg);
+    }
+  }
+
+  h2 {
+    margin: 2rem 0 .25rem;
+    font-size: 1.5rem;
+    line-height: 2rem;
+
+    &::after {
+      top: 1rem;
+      width: .78rem;
+      height: .78rem;
+      border: 2px solid var(--marker);
+      background: var(--main-bg);
+    }
+  }
+
+  small, time {
+    color: var(--text-muted-color);
+    font-size: .9rem;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+
+  small { padding-left: 1.4rem; }
+
+  ol { margin: 0; }
+
+  li {
+    padding: 0;
+    line-height: 1.5rem;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: var(--rail);
+      transform: translateX(-50%);
+      width: 2px;
+      top: 0;
+      bottom: 0;
+      background: var(--timeline-color);
+    }
+
+    &:first-child::before { top: -1rem; }
+    &:last-child::before { bottom: calc(100% - 1.5rem); }
+
+    &::after {
+      top: 1.5rem;
+      width: .48rem;
+      height: .48rem;
+      background: var(--link-color);
+    }
+
+    &:hover::after, &:focus-within::after { background: var(--marker); }
+
+    a {
+      margin-left: 1.4rem;
+      padding: .75rem 0;
+      border-bottom: 0;
+      overflow-wrap: anywhere;
+    }
+
+    & + li a { border-top: 1px solid var(--main-border-color); }
+  }
+
+  @media (max-width: 36rem) {
+    --rail: 3.85rem;
+    nav span { width: 100%; }
+    nav a { padding: .3rem .58rem; }
+    h2 { font-size: 1.25rem; }
+    li a { margin-left: 1rem; }
+    small { padding-left: 1rem; }
+  }
+}
+
+// Native disclosure keeps category lists usable without JavaScript.
+.content .post-folder {
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--main-border-color);
+  border-radius: .8rem;
+
+  summary {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    background: var(--card-bg);
+    border-radius: .8rem;
+    padding: .85rem 1rem;
+    cursor: pointer;
+
+    &::-webkit-details-marker { display: none; }
+    &:hover { background: var(--card-hover-bg); }
+    a { font-weight: 600; }
+    i { color: var(--link-color); }
+    .fa-angle-down { margin-left: auto; }
+  }
+
+  &[open] summary { border-radius: .8rem .8rem 0 0; }
+  &[open] .fa-folder, &:not([open]) .fa-folder-open { display: none; }
+  &:not([open]) .fa-angle-down { transform: rotate(-90deg); }
+
+  ul { margin: 0; }
+
+  li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0 1rem;
+    padding: 0;
+    border-top: 1px solid var(--main-border-color);
+
+    a {
+      padding: .55rem 0;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  a { border-bottom: 0; }
+  small, time {
+    color: var(--text-muted-color);
+    font-size: .87rem;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 36rem) {
+    li { display: block; padding: .65rem 0; }
+    li a { display: block; padding: 0; }
   }
 }

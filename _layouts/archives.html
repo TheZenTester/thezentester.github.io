@@ -1,0 +1,30 @@
+---
+layout: page
+---
+
+{% assign years = site.posts | group_by_exp: 'post', 'post.date | date: "%Y"' %}
+<div class="post-timeline">
+  <nav aria-label="Jump to year">
+    <span>{{ site.posts.size }} post{% if site.posts.size != 1 %}s{% endif %}</span>
+    {% for year in years %}
+      <a href="#year-{{ year.name }}">{{ year.name }}</a>
+    {% endfor %}
+  </nav>
+
+  {% for year in years %}
+    <section id="year-{{ year.name }}" aria-labelledby="heading-{{ year.name }}">
+      <h2 id="heading-{{ year.name }}">
+        {{ year.name }}
+        <small>{{ year.items.size }} post{% if year.items.size != 1 %}s{% endif %}</small>
+      </h2>
+      <ol class="list-unstyled">
+        {% for post in year.items %}
+          <li>
+            <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%b %-d' }}</time>
+            <a href="{{ post.url | relative_url }}">{{ post.title | escape_once }}</a>
+          </li>
+        {% endfor %}
+      </ol>
+    </section>
+  {% endfor %}
+</div>

@@ -1,0 +1,26 @@
+---
+layout: page
+---
+
+{% assign categories = site.categories | sort %}
+{% for category in categories %}
+  {% assign name = category[0] %}
+  {% assign posts = category[1] %}
+  <details class="post-folder" open>
+    <summary>
+      <i class="far fa-folder-open fa-fw" aria-hidden="true"></i>
+      <i class="far fa-folder fa-fw" aria-hidden="true"></i>
+      <a href="{{ name | slugify | prepend: '/categories/' | append: '/' | relative_url }}">{{ name | escape }}</a>
+      <small>{{ posts.size }} post{% if posts.size != 1 %}s{% endif %}</small>
+      <i class="fas fa-angle-down fa-fw" aria-hidden="true"></i>
+    </summary>
+    <ul class="list-unstyled">
+      {% for post in posts %}
+        <li>
+          <a href="{{ post.url | relative_url }}">{{ post.title | escape_once }}</a>
+          <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%b %-d, %Y' }}</time>
+        </li>
+      {% endfor %}
+    </ul>
+  </details>
+{% endfor %}
