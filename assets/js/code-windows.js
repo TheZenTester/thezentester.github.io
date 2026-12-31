@@ -34,7 +34,7 @@
     return button;
   }
 
-  function addControls(box, header, copy, wrapInitially) {
+  function addControls(box, header, copy) {
     const body = box.querySelector('.highlight');
     const controls = document.createElement('div');
     controls.className = 'window-buttons';
@@ -57,7 +57,7 @@
     function reset() {
       if (box.popover) box.hidePopover();
       fold(false);
-      wrap(wrapInitially);
+      wrap(true);
       body.scrollTo(0, 0);
     }
 
@@ -101,8 +101,7 @@
     actions.append(wrapping);
     header.prepend(controls);
     header.insertBefore(actions, copy);
-    wrap(wrapInitially);
-    fold(false);
+    reset();
   }
 
   function enhance(header) {
@@ -153,7 +152,7 @@
     pre.replaceChildren(...rows);
     box.classList.add('code-window', terminal ? 'terminal' : 'numbered');
     box.style.setProperty('--gutter', (String(rows.length).length + 2) + 'ch');
-    addControls(box, header, copy, terminal || http || ['text', 'json'].includes(language));
+    addControls(box, header, copy);
   }
 
   document.querySelectorAll('article .code-header').forEach(enhance);
