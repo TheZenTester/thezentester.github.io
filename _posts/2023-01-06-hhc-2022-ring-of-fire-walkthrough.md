@@ -125,6 +125,7 @@ Here's all you gotta do to pre-purchase your Sporc:
 5.  Once you've confirmed everything works and you're sure you have the whole _validated-and-on-the-list_ thing down, just go find a KTM and pre-approve a 100 KC transaction from the wallet you validated. That way, the funds are ready to go. Our Wallet Address is 0xe8fC6f6a76BE243122E3d01A1c544F87f1264d3a.
 6.  Once you've pre-approved the payment, come back here do the same thing you did when you validated your address, just uncheck the "Validate Only" thing. Then, we'll grab your K'Coin, mint a brand spankin' new Sporc, and fire it into your wallet. Zap! Just like that, you'll be the owner of an amazing piece of the digital domain and a member of the Bored Sporc Rowboat Society for life! (Or, until you decide to cash-out and sell your Bored Sporc).
 ```
+{: data-label="Instructions" }
 
 Scrolling down further on the Presale page shows a form, with text fields to enter a `Wallet Address`, a `Proof Values`, and a `Validate Only` checkbox (which is checked by default).
 
@@ -152,6 +153,7 @@ Edit the `merkle_tree.py` file, and specifically edit line 150.   Set the value
 150:allowlist = ['YOUR-KRINGLECOIN-WALLETADDRESS-HERE','0xe8fC6f6a76BE243122E3d01A1c544F87f1264d3a']
 
 ```
+{: data-commands="2" }
 
 > Note: it is important to make the list in the order of `allowlist[0]` = `<Your wallet Address Here>` and `allowlist[1]` = `0xe8fC6f6a76BE243122E3d01A1c544F87f1264d3a`.  Doing it in any other order generates the incorrect proof value.
 
@@ -164,6 +166,7 @@ Root: 0xe62e314a4c8f25fae3edd0a22d95d6d33a2f2f88ccebaadc71be8cd86224ded9
 Proof: ['0x0f1859b20c631beeedaae52fee2404ce14f333209d62f94d3034b298fd91a860']
 
 ```
+{: data-commands="2" }
 
 ##### Intercepting the Pre-Sale Validation {#intercepting-the-pre-sale-validation}
 

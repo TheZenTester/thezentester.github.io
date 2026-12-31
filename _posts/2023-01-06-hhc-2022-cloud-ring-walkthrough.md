@@ -31,6 +31,7 @@ Default region name [None]: us-east-1
 Default output format [None]: 
 elf@8bf7f588136b:~$ 
 ```
+{: data-label="Terminal transcript" }
 
 #### Step 2 {#step-2}
 
@@ -40,6 +41,7 @@ $ aws sts help
 or reference:
 https://awscli.amazonaws.com/v2/documentation/api/latest/reference/sts/index.html
 ```
+{: data-label="Terminal transcript" }
 
 ### Answer {#answer}
 
@@ -51,6 +53,7 @@ elf@8bf7f588136b:~$ aws sts get-caller-identity
     "Arn": "arn:aws:iam::602143214321:user/elf_helpdesk"
 }
 ```
+{: data-commands="1" }
 
 <h2 id="42-find-the-next-objective">4.2 Find the Next Objective</h2>
 
@@ -94,6 +97,7 @@ Email: asnowball <alabaster@northpolechristmastown.local>
 Repository: https://haugfactory.com/asnowball/aws_scripts.git                                  
 Timestamp: 2022-09-07 07:53:12 -0700 -0700    
 ```
+{: data-label="Terminal transcript" }
 
 Checkout that commit (`106d33e1ffd53eea753c1365eafc6588398279b5`) mentioned in the trufflehog output.
 
@@ -105,6 +109,7 @@ Note: switching to '106d33e1ffd53eea753c1365eafc6588398279b5'.
 <--  Truncated for Brevity -->
 
 ```
+{: data-commands="2" }
 
 Read the file mentioned from the trufflehog output, `put_policy.py`, which provides the necessary credentials to run `aws configure`
 
@@ -130,6 +135,7 @@ ommand"],"Resource":["arn:aws:ec2:us-east-1:748127089694:instance/i-0415bfb7dcfe
 
 
 ```
+{: data-commands="1" }
 
 ```bash
 elf@6103cc444d71:~/aws_scripts$ aws configure
@@ -139,6 +145,7 @@ Default region name [None]: us-east-1
 Default output format [None]:
 
 ```
+{: data-label="Terminal transcript" }
 
 Follow the question's initial instructions, and run `get-caller-identity`
 
@@ -150,6 +157,7 @@ elf@6103cc444d71:~/aws_scripts$ aws sts get-caller-identity
     "Arn": "arn:aws:iam::602123424321:user/haug"
 }
 ```
+{: data-commands="1" }
 
 <h2 id="44-find-the-next-objective">4.4 Find the Next Objective</h2>
 
@@ -180,6 +188,7 @@ elf@6103cc444d71:~/aws_scripts$ aws iam list-attached-user-policies --user-name 
 }
 elf@6103cc444d71:~/aws_scripts$ 
 ```
+{: data-commands="1" }
 
 #### Now, view or get the policy that is attached to your user. {#now-view-or-get-the-policy-that-is-attached-to-your-user}
 
@@ -202,6 +211,7 @@ elf@6103cc444d71:~/aws_scripts$ aws iam get-policy --policy-arn "arn:aws:iam::60
     }
 }
 ```
+{: data-commands="1" }
 
 #### Attached policies can have multiple versions. View the default version of this policy. {#attached-policies-can-have-multiple-versions-view-the-default-version-of-this-policy}
 
@@ -254,6 +264,7 @@ elf@6103cc444d71:~/aws_scripts$ aws iam get-policy-version --policy-arn "arn:aws
     }
 }
 ```
+{: data-commands="1" }
 
 #### Inline policies are policies that are unique to a particular identity or resource. Use the AWS CLI to list the inline policies associated with your user. {#inline-policies-are-policies-that-are-unique-to-a-particular-identity-or-resource-use-the-aws-cli-to-list-the-inline-policies-associated-with-your-user}
 
@@ -266,6 +277,7 @@ elf@6103cc444d71:~/aws_scripts$ aws iam list-user-policies --user-name haug
     "IsTruncated": false
 }
 ```
+{: data-commands="1" }
 
 #### Now, use the AWS CLI to get the only inline policy for your user. {#now-use-the-aws-cli-to-get-the-only-inline-policy-for-your-user}
 
@@ -294,6 +306,7 @@ elf@b3b29f0abc10:~/aws_scripts$ aws iam get-user-policy --user-name haug --polic
     "IsTruncated": false
 }
 ```
+{: data-commands="1" }
 
 #### The inline user policy named S3Perms disclosed the name of an S3 bucket that you have permissions to list objects.  List those objects! {#the-inline-user-policy-named-s3perms-disclosed-the-name-of-an-s3-bucket-that-you-have-permissions-to-list-objects-list-those-objects}
 
@@ -389,6 +402,7 @@ elf@b3b29f0abc10:~/aws_scripts$ aws s3api list-objects --bucket smogmachines3
     "EncodingType": "url"
 }
 ```
+{: data-commands="1" }
 
 #### The attached user policy provided you several Lambda privileges. Use the AWS CLI to list Lambda functions. {#the-attached-user-policy-provided-you-several-lambda-privileges-use-the-aws-cli-to-list-lambda-functions}
 
@@ -447,6 +461,7 @@ elf@b3b29f0abc10:~/aws_scripts$ aws lambda list-functions
     ]
 }
 ```
+{: data-commands="1" }
 
 #### Lambda functions can have public URLs from which they are directly accessible. Use the AWS CLI to get the configuration containing the public URL of the Lambda function. {#lambda-functions-can-have-public-urls-from-which-they-are-directly-accessible-use-the-aws-cli-to-get-the-configuration-containing-the-public-url-of-the-lambda-function}
 
@@ -474,6 +489,7 @@ elf@b3b29f0abc10:~/aws_scripts$ aws lambda get-function-url-config --function-na
     "CreationTime": "2022-09-07T19:28:23.808713Z",
     "LastModifiedTime": "2022-09-07T19:28:23.808713Z"
 ```
+{: data-commands="1" }
 
 ## GLORRYYYYY {#glorryyyyy}
 

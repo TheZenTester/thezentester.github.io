@@ -66,12 +66,14 @@ Based on the hint/syntax from [this link](https://tshark.dev/export/export_regul
 ```bash
 tshark -Q -r $pcap_file --export-objects $protocol,$dest_dir
 ```
+{: data-commands="1" }
 
 Can use the command (needs the `files` directory to exist):
 
 ```bash
 tshark -Q -r suspicious.pcap --export-objects 'http','files'
 ```
+{: data-commands="1" }
 
 Note that two different `app.php` files are downloaded, but Linux automatically renames one to `app(1).php`.
 
@@ -119,6 +121,7 @@ Inspecting the second `app.php` file shows your answer:
 </script>
 </body>                        
 ```
+{: data-commands="2" }
 
 The `saveAs` function saves the blob as `Ref_Sept24-2020.zip`
 
@@ -132,6 +135,7 @@ The `saveAs` function saves the blob as `Ref_Sept24-2020.zip`
 tshark -r suspicious.pcap -Y 'ssl.handshake.type == 11' -T fields -e x509sat.CountryName | sort | uniq | sed -z 's/,/\n/g' | sort | uniq | sed -z 's/\n/,/g'
 IE,IL,SS,US
 ```
+{: data-commands="1" }
 
 The command looks for `ssl.handshake` types where the server responds with the certificate.  We are then trying to extract the `x509sat.CountryName` field from those responses.  The `sort`, `uniq`, are intended to remove duplicates, while `sed` separates responses that have multiple country codes per line onto a new line.  After which there is another `sort` and `uniq` to remove duplicates, and `sed` takes each of the country codes and puts them.
 
@@ -178,6 +182,7 @@ This one requires opening and looking at the log file before generating the comm
 ```bash
 grep 'Verbose' powershell.evtx.log | cut -d ' ' -f 1 | sort | uniq -c | sort
 ```
+{: data-commands="1" }
 
 #### Answer {#answer-7}
 
@@ -200,6 +205,7 @@ $foo = Get-Content .\Recipe| % {$_ -replace 'honey', 'fish oil'}
 $foo | Add-Content -Path 'Recipe.txt'
 $foo | Add-Content -Path 'Recipe'
 ```
+{: data-label="Terminal transcript" }
 
 We use `tac` instead of `cat` to print out the results in reverse order -PowerShell logs prepend new logs to the file, so `tac` allows us to view the results chronologically when reading from top to bottom, to read through the results more easily.  The results gives some insight into what might've been occurring, looks like someone was trying to update the `Recipe` file...
 
@@ -228,6 +234,7 @@ The output has two lines that are similar.  We want the first entry, with the s
 ```powershell
 $foo = Get-Content .\Recipe| % {$_ -replace 'honey', 'fish oil'} $foo | Add-Content -Path 'recipe_updated.txt'
 ```
+{: data-commands="1" }
 
 <h3 id="4-after-storing-the-altered-file-contents-into-the-variable-the-attacker-used-it-to-run-a-separate-command-that-wrote-the-modified-data-to-a-file-submit-the-full-powershell-line-that-performed-only-this-action">4. After storing the altered file contents into the variable, the attacker used it to run a separate command that wrote the modified data to a file. Submit the full PowerShell line that performed only this action.</h3>
 
@@ -236,6 +243,7 @@ $foo = Get-Content .\Recipe| % {$_ -replace 'honey', 'fish oil'} $foo | Add-Cont
 ```powershell
 $foo | Add-Content -Path 'Recipe.txt'
 ```
+{: data-commands="1" }
 
 <h3 id="5-what-was-the-name-of-the-file-that-was-edited">5. What was the name of the file that was edited:</h3>
 
@@ -270,6 +278,7 @@ $foo | Add-Content -Path 'Recipe'
 --
 <-- Truncated for brevity -->
 ```
+{: data-label="Terminal transcript" }
 
 #### Answer {#answer-13}
 
@@ -325,6 +334,7 @@ Good luck, and thanks for helping save the North Pole!
 
 elf@de38ec98aa33:~$ ls -al
 ```
+{: data-label="Output" }
 
 ### Create Suricata Rule #1: Catching DNS Lookups {#create-suricata-rule-1-catching-dns-lookups}
 
@@ -337,12 +347,14 @@ General syntax, found [here](https://suricata.readthedocs.io/en/suricata-6.0.0/r
 ```text
 alert dns any any -> any any (msg:"Test dns.query option"; dns.query; content:"google"; nocase; sid:1;)
 ```
+{: data-label="Detection rule" }
 
 Customized as requested:
 
 ```text
 alert dns any any -> any any (msg:"Known bad DNS lookup, possible Dridex infection"; dns.query; content:"adv.epostoday.uk"; nocase; sid:133700;)
 ```
+{: data-label="Detection rule" }
 
 Paste the rule into the `suricata.rules` file, and run the `rule_checker`:
 
@@ -357,6 +369,7 @@ First rule looks good!
 
 < -- Truncated -->  
 ```
+{: data-commands="1,2" }
 
 > Note: Be sure to read the whole output to see the `First rule looks good!` before panicing if you only read the last sentence of `Please Try Again!`. That error message is referring to the second rule... which we'll try now!
 
@@ -371,6 +384,7 @@ STINC thanks you for your work with that DNS record! In this PCAP, it points to 
 ```text
 alert http 192.185.57.242 80 <> any any (msg:"Investigate suspicious connections, possible Dridex infection"; sid:133701; rev:1;)
 ```
+{: data-label="Detection rule" }
 
 Repeat the same steps to `echo` the rule to append the `suricata.rules` file, and run the `./rule_checker`.
 
@@ -385,6 +399,7 @@ We heard that some naughty actors are using TLS certificates with a specific **C
 ```text
 alert tls any any <> any any (msg:"Investigate bad certificates, possible Dridex infection";tls.cert_subject; content:"CN=heardbellith.Icanwepeh.nagoya"; sid:133702; rev:1;)
 ```
+{: data-label="Detection rule" }
 
 ### Rule #4: GZip Compressed Javascript `atob` {#rule-4-gzip-compressed-javascript-atob}
 
@@ -397,6 +412,7 @@ OK, one more to rule them all and in the darkness find them.<br/>Let's watch for
 ```text
 alert http any any <> any any (msg:"Suspicious JavaScript function, possible Dridex infection";file_data; content:"let byteCharacters = atob"; sid:133703; rev:1;)
 ```
+{: data-label="Detection rule" }
 
 ## GLORRYYYYY - Tolkien Ring Achieved! {#glorryyyyytolkien-ring-achieved}
 

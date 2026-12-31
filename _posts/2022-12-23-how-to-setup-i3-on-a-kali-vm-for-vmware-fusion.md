@@ -95,6 +95,7 @@ I added the following two lines to my `~/.zshrc` file.  I recommend following t
 alias rezlaptop='xrandr --output Virtual1 --mode 1920x1200'
 alias rezwidescreen='xrandr --output Virtual1 --mode 3840x1600'
 ```
+{: data-label="Bash aliases" }
 
 ## Worst case... log out {#worst-case-log-out}
 

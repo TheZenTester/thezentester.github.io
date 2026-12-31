@@ -39,9 +39,10 @@ _`Get-DomainUser`<span style="white-space: pre-wrap;"> default LDAP filter</span
 
 Instead, I used the `Get-ADObject` cmdlet with a filter to specify a `samAccountType` for a [Trust Account](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-ada3/7879be50-7109-41e4-9a44-02f5a007b950).
 
-```text
+```bash
 date ; Get-DomainObject  -LDAPFilter '(samAccountType=805306370)' -Properties name,pwdlastset |ft
 ```
+{: data-commands="1" }
 
 I ran the query twice. Firstly, shortly after the environment was activated.  It showed the password was last set nearly 5 years ago (lol).  This presumably was when the course creators last modified the baseline lab environment.  Which also corresponded closely to a creation date of April 2020.  I then waited ~15 minutes or so, leaving the lab untouched, and reran the command.  Sure enough, the `pwdlastset` value changed, indicating a password change - validating my earlier hypothesis!
 

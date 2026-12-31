@@ -45,6 +45,7 @@ The question also mentions there were brute force login attempts.  Logins typic
 ```text
 ip.addr==18.222.86.32 && ip.addr==10.12.42.16 && http.request.method == POST
 ```
+{: data-label="Display filter" }
 
 The first POST request, packet 7279, contains the answer: Alice<br/>
 
@@ -73,6 +74,7 @@ This required switching to analyzing the `weberror.log`.  Again, we filter on t
 <-- Truncated for Brevity -->
 
 ```
+{: data-commands="2" }
 
 ### Answer {#answer-2}
 
@@ -91,6 +93,7 @@ For this solution, we'll dig back into the pcap file.  We use the same beginnin
 ```text
 ip.addr==18.222.86.32 && ip.addr==10.12.42.16 && xml.doctype
 ```
+{: data-label="Display filter" }
 
 Using this filter, 7 packets return.  We look at each of these packets to analyze what the attacker was looking for, as it appeared to do some local enumeration of the system - first code execution (packet 30683 - `expect:///id`) and local file inclusion (packet 31021 - `file:///etc/passwd`).  The actual packet we're looking for is the last one in the filter, 32918, which shows the attacker attempting to get the server to fetch ec2 instance security credentials.
 
@@ -138,6 +141,7 @@ Pin 1 is a straight forward challenge, which we can try to solve simply using UT
 —————————————
 
 ```
+{: data-commands="2,6" }
 
 #### Pin 2 {#pin-2}
 
@@ -165,7 +169,7 @@ Repeat the steps from Pin 2, but we have to adjust the parameters from having a 
 
 #### Pin 3 Answer: {#pin-3-answer}
 
-```text
+```html
 <svg width=200 height=200><line x1="0" y1="100" x2="200" y2="20" stroke="blue" stroke-width="5" /> </svg>
 ```
 
@@ -183,7 +187,7 @@ First, the SVG code we developed that worked:
 
 **Original Request:**
 
-```text
+```http
 POST /pin4 HTTP/2
 Host: hhc22-novel.kringlecon.com
 Cookie: GCLB="fdce7ab17fbd75bc"; locks={"1":"03f1af1a-b543-4e59-8dd8-896e59b6ee28","2":"24b60823-abe7-42ba-83db-c3649d4a2afa","3":"08e18f99-597e-4e07-a344-0788f925ba91","id":"d057dd30-0f61-480e-9b15-d51ca4c47689"}
@@ -211,7 +215,7 @@ We simply removed all of the value from the `inputTxt`, pasted back in the origi
 
 **Edited Request:**
 
-```text
+```http
 POST /pin4 HTTP/2
 Host: hhc22-novel.kringlecon.com
 Cookie: GCLB="fdce7ab17fbd75bc"; locks={"1":"03f1af1a-b543-4e59-8dd8-896e59b6ee28","2":"24b60823-abe7-42ba-83db-c3649d4a2afa","3":"08e18f99-597e-4e07-a344-0788f925ba91","id":"d057dd30-0f61-480e-9b15-d51ca4c47689"}
@@ -253,7 +257,7 @@ We then take the output, and repeat the steps in Intruder as we did in \[\[#Pin 
 
 Original POST Request:
 
-```text
+```http
 POST /pin5 HTTP/2
 Host: hhc22-novel.kringlecon.com
 Cookie: GCLB="0e86c948d8e274a4"; locks={"id":"864098dc-99b7-4246-bc00-a87866e73658"}
@@ -280,6 +284,7 @@ Edited POST request payload after copying payload and URL Encoding all character
 ```text
 inputTxt=%3c%73%76%67%20%77%69%64%74%68%3d%32%35%30%20%68%65%69%67%68%74%3d%32%35%30%3e%3c%6c%69%6e%65%20%78%31%3d%22%30%22%20%79%31%3d%22%31%33%30%22%20%78%32%3d%22%32%35%30%22%20%79%32%3d%22%31%33%30%22%20%73%74%72%6f%6b%65%3d%22%72%65%64%22%20%73%74%72%6f%6b%65%2d%77%69%64%74%68%3d%22%32%35%30%22%20%2f%3e%3c%6c%69%6e%65%20%78%31%3d%22%33%30%22%20%79%31%3d%22%32%35%30%22%20%78%32%3d%22%32%35%30%22%20%79%32%3d%22%32%35%30%22%20%73%74%72%6f%6b%65%3d%22%62%6c%75%65%22%20%73%74%72%6f%6b%65%2d%77%69%64%74%68%3d%22%32%34%30%22%20%2f%3e%20%3c%2f%73%76%67%3e
 ```
+{: data-label="Form data" }
 
 **Pin 5 Visual within Application**
 

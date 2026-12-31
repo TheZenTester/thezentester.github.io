@@ -41,6 +41,7 @@ The upper terminal provides a prompt/question, while the lower terminal allows f
 ```text
 Lower Terminal, value entered
 ```
+{: data-label="Output" }
 
 Explanation - if necessary, an explanation of the command entered.
 
@@ -53,12 +54,14 @@ If any of the flags aren't explained, and you don't know what they mean, be sure
 ```text
 Yes
 ```
+{: data-label="Output" }
 
 > 1) Unlike the defined standards of a curling sheet, embedded devices often have web servers on non-standard ports. Use curl to retrieve the web page on host "curlingfun" port 8080.<br/>If you need help, run the 'hint' command.
 
 ```bash
 curl http://curlingfun:8080
 ```
+{: data-commands="1" }
 
 Following the question, we specify the port after the colon, assuming an HTTP request. The output specifies we made a successful connection, and reminds the user to run `hint` for a hint.
 
@@ -67,6 +70,7 @@ Following the question, we specify the port after the colon, assuming an HTTP re
 ```bash
 curl -k  https://curlingfun:9090
 ```
+{: data-commands="1" }
 
 Alternatively, the `--insecure` flag could be used instead of `-k`. If you attempted to use `curl` without either, you would receive an SSL error - [explained here](https://curl.se/docs/sslcerts.html).
 
@@ -75,6 +79,7 @@ Alternatively, the `--insecure` flag could be used instead of `-k`. If you attem
 ```bash
 curl -k  https://curlingfun:9090 -d 'skip=alabaster'
 ```
+{: data-commands="1" }
 
 Continue with the `-k` flag, and specify the parameter and value as requested using the data flag (`-d`).
 
@@ -83,6 +88,7 @@ Continue with the `-k` flag, and specify the parameter and value as requested us
 ```bash
 curl -k  https://curlingfun:9090 -b 'end=3'
 ```
+{: data-commands="1" }
 
 Specify a cookie by passing in a parameter and value with the `-b` flag.
 
@@ -91,20 +97,23 @@ Specify a cookie by passing in a parameter and value with the `-b` flag.
 ```bash
 curl -k  https://curlingfun:9090 -i
 ```
+{: data-commands="1" }
 
 > 6) Working with APIs and embedded devices sometimes requires working with custom HTTP headers. Use curl to send a request to [https://curlingfun:9090/](https://curlingfun:9090/) with an HTTP header called "Stone" and the value "Granite".
 
 ```bash
 curl -k  https://curlingfun:9090 -H 'Stone: Granite'
 ```
+{: data-commands="1" }
 
 Use the `-H` flag to specify a header.
 
 > 7) curl will modify your URL unless you tell it not to. For example, use curl to retrieve the following URL containing special characters: https://curlingfun:9090/../../etc/hacks
 
-```text
+```bash
 curl -k --path-as-is https://curlingfun:9090/../../etc/hacks
 ```
+{: data-commands="1" }
 
 This flag was also a hint provided if you talked to Bow all the way through.
 
@@ -122,12 +131,14 @@ Prefer to skip ahead without guidance?  Use curl to craft a request meeting thes
 - Cookie "end" set to "10"
 - Header "Hack" set to "12ft"
 ```
+{: data-label="Instructions" }
 
 #### Curl Command #1 {#curl-command-1}
 
 ```bash
 curl -k https://curlingfun:9090 -d 'skip=bow' -b 'end=10' -H 'Hack:12ft'
 ```
+{: data-commands="1" }
 
 This uses the flags in the previous commands #2, 3,4, and 6 from Silver mode.
 
@@ -140,6 +151,7 @@ After successfully entering the values, the server responds:
 ```bash
 curl -k --path-as-is https://curlingfun:9090/../../etc/button
 ```
+{: data-commands="1" }
 
 This is similar to the command used in Silver mode question #7.
 
@@ -152,6 +164,7 @@ Output from the second command instructs:
 ```bash
 curl -L -k https://curlingfun:9090/GoodSportsmanship
 ```
+{: data-commands="1" }
 
 A new flag not previously used, but `-L` is used to follow redirects. The server responds with:
 
@@ -213,9 +226,10 @@ We'll use [`sed`](https://linux.die.net/man/1/sed) to make the edits:
 
 These three `sed` commands can be combined into two - one for the regex edit, and the second for the latter two edits.
 
-```text
+```bash
 cat frostybook.txt| sed  -E 's/^\s*"Page 1: //g' | sed  -E 's/^\s*"Page [0-9]{1,2}: /\n---PAGE---\n/g' | sed -e  's/",$//g'  -e 's/\\n\\r\\*/\n/g'
 ```
+{: data-commands="1" }
 
 Navigate to the aforementioned book cipher website ([https://www.boxentriq.com/code-breaking/book-cipher](https://www.boxentriq.com/code-breaking/book-cipher)), Paste in the formatted text to **Book Text**, the code values on the post-it note to **Codes**.  Scroll down to the **Format** section and select the following radio buttons:
 
@@ -333,6 +347,7 @@ Data; 7 Bits
 Stop Bits: 1 bit
 Flow Control: RTS
 ```
+{: data-label="Configuration" }
 
 We'll come back to this in a bit.
 
@@ -387,6 +402,7 @@ Data; 7 Bits
 Stop Bits: 1 bit
 Flow Control: RTS
 ```
+{: data-label="Configuration" }
 
 The first value since you are interfacing with the UART using a USB-C connection, and all the other values from the note which we pieced back together.
 
@@ -402,6 +418,7 @@ Hit the `S` button, and a response should load:
 success! loading bootloader...
 Go speak with Jewel Loggins for the next step!
 ```
+{: data-label="Output" }
 
 Success! Moving onto gold...
 
@@ -409,7 +426,7 @@ Success! Moving onto gold...
 
 As mentioned in the objective info, ideally you played the Silver level with Burp turned on, and your browser configured to send traffic to your proxy.  If not, play the level again, with Burp turned on.  Focus on the `/js/main.js` request.   Review the Server response as it has the JavaScript code for the game. The beginning of line 881 is shown below:
 
-```text
+```javascript
 // Build the URL with the request ID as a query parameter
   // Word on the wire is that some resourceful elves managed to brute-force their way in through the v1 API.
   // We have since updated the API to v2 and v1 "should" be removed by now.
@@ -455,12 +472,14 @@ cat .bash_history
 slh --passcode CandyCaneCrunch77 --set-access 1 --id 143
 < Truncated for Brevity >
 ```
+{: data-commands="1,3" }
 
 Take the password, and use the banner which was automatically displayed from the `slh` tool when the terminal booted.  Alternatively, if the display doesn't show, run `slh --help`.  We can use the `.bash_history` command, changing just the `--id` value from 143 to 42, as instructed by Jewel. Run the command:
 
 ```bash
 slh --passcode CandyCaneCrunch77 --set-access 1 --id 42
 ```
+{: data-commands="1" }
 
 And success! VICTORYYY!!!!!
 
@@ -474,6 +493,7 @@ As mentioned, the goal of achieving Gold is to complete the task of changing the
 slh@slhconsole\> file access_cards 
 access_cards: SQLite 3.x database, last written using SQLite version 3040001, file counter 4, database pages 32, cookie 0x2, schema 4, UTF-8, version-valid-for 4
 ```
+{: data-label="Console transcript" }
 
 Launch the database, using the command `sqlite3 access_cards`.
 
@@ -487,6 +507,7 @@ main: /home/slh/access_cards r/w
 sqlite> .tables
 access_cards  config
 ```
+{: data-commands="1,3" data-label="SQLite" }
 
 List the contents of the `config` table:
 
@@ -497,6 +518,7 @@ sqlite> select * from config;
 3|admin_password|3a40ae3f3fd57b2a4513cca783609589dbe51ce5e69739a33141c5717c20c9c1
 4|app_version|1.0
 ```
+{: data-commands="1" data-label="SQLite" }
 
 Note the output of the `hmac_secret` and the `hmac_message_format`, which we will need later on.  Show the columns of the `access_cards` table:
 
@@ -507,6 +529,7 @@ sqlite> PRAGMA table_info(access_cards);
 2|access|INTEGER|0||0
 3|sig|TEXT|0||0
 ```
+{: data-commands="1" data-label="SQLite" }
 
 Select the value of the User with `id = 42` to get their UUID, which we need to edit their HMAC signature:
 
@@ -514,6 +537,7 @@ Select the value of the User with `id = 42` to get their UUID, which we need to 
 select access, uuid,sig from access_cards where id = 42;
 0|c06018b6-5e80-4395-ab71-ae5124560189|ecb9de15a057305e5887502d46d434c9394f5ed7ef1a51d2930ad786b02f6ffd
 ```
+{: data-commands="1" data-label="SQLite" }
 
 Copy the UUID (`c06018b6-5e80-4395-ab71-ae5124560189` ) from User 42's `access_cards` value. Open up CyberChef - use the HMAC recipe provided as a hint.
 
@@ -534,6 +558,7 @@ sqlite> UPDATE access_cards
    ...> WHERE
    ...> id =42;
 ```
+{: data-commands="1,2,3,4,5" data-label="SQLite" }
 
 Be sure to note the importance of modifying both the HMAC signature <em>AND </em> the parameter value to specify full access (`access = 1`). Hit `ENTER`, and after a second or two, you should get some beautiful ASCII art!
 

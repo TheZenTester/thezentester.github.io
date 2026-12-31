@@ -69,6 +69,7 @@ Within the `gtetNormalList` function is a SQL statement selecting every user who
 ```text
 Cursor cursor = sQLiteDatabase.rawQuery("SELECT Item FROM NormalList WHERE Item NOT LIKE '%Ellie%'", null);
 ```
+{: data-label="Output" }
 
 That's it. That's the answer. Navigate to the **Objectives** tab in your toolbar, and find the **Mobile Analysis** objective.  Enter `Ellie` in the text box.
 
@@ -118,6 +119,7 @@ OSD.latitude, OSD.longitude
 -37.89721189352699, 144.745994150535
 -37.00702150480869, 145.8966329539992
 ```
+{: data-commands="1" }
 
 Copy and paste each of the coordinates into Google Maps, ensuring you have the satellite view enabled.  Once you do, you'll start to see a word appear...
 
@@ -223,6 +225,7 @@ Alternatively, this can be displayed by counting the number of the commas in the
 ❯ cat -Ev ~/Downloads/ELF-HAWK-dump.csv | head -2 | tail -1 | tr -cd ',' | wc -c
 186
 ```
+{: data-commands="1,3" }
 
 Coincidentally, there are double the number of commas in the first row compared to the second.  Fix this by moving the data to a new line.
 
@@ -317,6 +320,7 @@ END {
 }
 ' ELF-HAWK-dump.csv | xclip -selection clipboard
 ```
+{: data-label="AWK" }
 
 ##### Cook Up Some ASCII Art... {#cook-up-some-ascii-art}
 
@@ -345,6 +349,7 @@ Much like the format for a previous objective which required Q&amp;A with the te
 ```text
 Answer in the form of a codeblock
 ```
+{: data-label="Output" }
 
 #### Question 1 {#question-1}
 
@@ -356,9 +361,10 @@ After talking with Piney Sappington, click on the Raspberry Pi named `Powershell
 
 Run the command below, and read the output to understand the objective.
 
-```text
+```powershell
 Get-Content -Path ./welcome.txt
 ```
+{: data-commands="1" }
 
 Command output:
 
@@ -372,6 +378,7 @@ When the system enters lockdown mode, all access to the armory is frozen. This i
 Access and System Restoration
 To restore access to the system, users must follow strict procedures. First, authorized personnel must identify the scrambled endpoint. Next, they must deactivate the defense mechanisms by entering the override code and presenting the required token. After verification, the system will resume standard operation, and access to weaponry is reactivated.
 ```
+{: data-label="Output" }
 
 #### Question 2 {#question-2}
 
@@ -379,9 +386,10 @@ To restore access to the system, users must follow strict procedures. First, aut
 
 Use the `Measure-Object` cmdlet.  Which will show the answer of 180, and automatically load the next question.
 
-```text
+```powershell
  Get-Content ./welcome.txt | Measure-Object -Word
 ```
+{: data-commands="1" }
 
 #### Question 3 {#question-3}
 
@@ -389,9 +397,10 @@ Use the `Measure-Object` cmdlet.  Which will show the answer of 180, and automat
 
 This one, I cheated a bit, but more proof there's more than 1 way to solve the challenge.  There wasn't `Get-NetTCPConnection`, so instead I used `netstat`. Which shows port 1125 listening on the system.
 
-```text
+```powershell
 netstat -nao
 ```
+{: data-commands="1" }
 
 #### Question 4 {#question-4}
 
@@ -399,9 +408,10 @@ netstat -nao
 
 Use the well known `Invoke-WebRequest`, which has an alias of `iwr`.  Ignore the error that returns, we're hoping for that 🎅.
 
-```text
+```powershell
 iwr -uri http://127.0.0.1:1225
 ```
+{: data-commands="1" }
 
 #### Question 5 {#question-5}
 
@@ -409,9 +419,10 @@ iwr -uri http://127.0.0.1:1225
 
 This one is a bit trickier, need to use the `PSCredential` Class, to be able to pass the password into the `Invoke-WebRequest`, and including the `-AllowUnencryptedAuthentication` to bypass the default security feature of preventing credentials being sent to an unencrypted protocol.
 
-```text
+```powershell
  $username = "admin" ; $password = "admin"; $baseurl = "http://127.0.0.1:1225"; $cred = New-Object System.Management.Automation.PSCredential($username, (ConvertTo-SecureString $password -AsPlainText -Force)); Invoke-WebRequest -Uri $baseurl -Authentication Basic -Credential $cred -AllowUnencryptedAuthentication
 ```
+{: data-commands="1" }
 
 ##### Powershell in Plain English {#powershell-in-plain-english}
 
@@ -425,9 +436,10 @@ First we set four variables- the first two, `$username` and `$password`, to the 
 
 Loop to download the contents of each page:
 
-```text
+```powershell
 $username = "admin" ; $password = "admin"; $baseurl = "http://127.0.0.1:1225"; $cred = New-Object System.Management.Automation.PSCredential($username, (ConvertTo-SecureString $password -AsPlainText -Force)); Invoke-WebRequest -Uri $baseurl -Authentication Basic -Credential $cred -AllowUnencryptedAuthentication | select-object links | ForEach-Object { $_.Links.href} | forEach-Object { Iwr -Uri $_ -OutFile ($_ -split '/')[-1] }
 ```
+{: data-commands="1" }
 
 ##### Powershell in Plain English {#powershell-in-plain-english-1}
 
@@ -441,7 +453,7 @@ The loop extracts each of the Links, specifically the HTML `<href>` items (aka o
 
 After that, iterate through all the files downloaded, excluding the `welcome.txt` file and count the number.  Output below truncated after we find the file:
 
-```text
+```powershell
 dir -exclude welcome.txt | ForEach-Object {  Write-Output " File: $_.Name Word Count: $(Get-Content $_ |Measure-Object -Word | Select-Object -ExpandProperty Words)" }
  File: /home/user/1.Name Word Count: 130
  File: /home/user/10.Name Word Count: 142
@@ -450,14 +462,16 @@ dir -exclude welcome.txt | ForEach-Object {  Write-Output " File: $_.Name Word C
  File: /home/user/13.Name Word Count: 138
  < -- Truncated for Brevity -->
 ```
+{: data-commands="1" }
 
 > Note: This command could've been chained to the preceding command which downloaded the files, with a `;` delimiting the two.  However, wanted to ease into chaining the commands for some folks.
 
 Then issue the command `Get-Content` on the file, or alias, `type`:
 
-```text
+```powershell
 type ./13
 ```
+{: data-commands="1" }
 
 ##### Powershell in Plain English {#powershell-in-plain-english-2}
 
@@ -467,9 +481,10 @@ The `dir` command is an alias for `Get-ChildItem`. I for some reason couldn't ge
 
 This all could technically be chained into one command, downloading the files on hte fly and then enumerating through and only print the contents of the file which has 138 words in it.
 
-```text
+```powershell
 $username = "admin" ; $password = "admin"; $baseurl = "http://127.0.0.1:1225"; $cred = New-Object System.Management.Automation.PSCredential($username, (ConvertTo-SecureString $password -AsPlainText -Force)); Invoke-WebRequest -Uri $baseurl -Authentication Basic -Credential $cred -AllowUnencryptedAuthentication | select-object links | ForEach-Object { $_.Links.href} | forEach-Object { Iwr -Uri $_ -OutFile ($_ -split '/')[-1] }; dir -exclude welcome.txt | ForEach-Object {  if ($(Get-Content $_ |Measure-Object -Word | Select-Object -ExpandProperty Words) -eq 138) {type $_} }
 ```
+{: data-commands="1" }
 
 #### Question 7 {#question-7}
 
@@ -477,9 +492,10 @@ $username = "admin" ; $password = "admin"; $baseurl = "http://127.0.0.1:1225"; $
 
 Reading the contents of `endpoint/13` (file `./13` on the system), we see a mention of `http://127.0.0.1:1225/token_overview.csv`. Tweak our previous command, to download the file, and print the contents.
 
-```text
+```powershell
  $username = "admin" ; $password = "admin"; $baseurl = "http://127.0.0.1:1225"; $cred = New-Object System.Management.Automation.PSCredential($username, (ConvertTo-SecureString $password -AsPlainText -Force)); Invoke-WebRequest -Uri $baseurl"/token_overview.csv" -Authentication Basic -Credential $cred -AllowUnencryptedAuthentication -Outfile token_overview.csv ; type ./token_overview.csv
 ```
+{: data-commands="1" }
 
 ##### Powershell in Plain English {#powershell-in-plain-english-3}
 
@@ -499,12 +515,14 @@ cb722d0b55805cd6feffc22a9f68177d,REDACTED
 67c7aef0d5d3e97ad2488babd2f4c749,REDACTED
 5f8dd236f862f4507835b0e418907ffc,4216B4FAF4391EE4D3E0EC53A372B2F24876ED5D124FE08E227F84D687A7E06C
 ```
+{: data-label="CSV" }
 
 It mentions the syntax of `http://127.0.0.1:1225/tokens/<sha256sum>`\`. Update our previous command to go to the new endpoint. Specify the `421...A7E0` value as the endpoint we are reaching:
 
-```text
+```powershell
  $username = "admin" ; $password = "admin"; $baseurl = "http://127.0.0.1:1225"; $cred = New-Object System.Management.Automation.PSCredential($username, (ConvertTo-SecureString $password -AsPlainText -Force)); Invoke-WebRequest -Uri $baseurl"/tokens/4216B4FAF4391EE4D3E0EC53A372B2F24876ED5D124FE08E227F84D687A7E06C" -Authentication Basic -Credential $cred -AllowUnencryptedAuthentication
 ```
+{: data-commands="1" }
 
 ##### Powershell in Plain English {#powershell-in-plain-english-4}
 
@@ -516,9 +534,10 @@ Similar to question 7, in that we are specifying a different URI endpoint adding
 
 Use the same command as from question 8, but add a `token` Cookie value, which was found in the `token_output.csv` file.
 
-```text
+```powershell
  $username = "admin" ; $password = "admin"; $baseurl = "http://127.0.0.1:1225"; $cred = New-Object System.Management.Automation.PSCredential($username, (ConvertTo-SecureString $password -AsPlainText -Force)); Invoke-WebRequest -Uri $baseurl"/tokens/4216B4FAF4391EE4D3E0EC53A372B2F24876ED5D124FE08E227F84D687A7E06C" -Authentication Basic -Credential $cred -AllowUnencryptedAuthentication -Headers @{"Cookie" = "token=5f8dd236f862f4507835b0e418907ffc"}
 ```
+{: data-commands="1" }
 
 ##### Powershell in Plain English {#powershell-in-plain-english-5}
 
@@ -530,9 +549,10 @@ We add the a HTTP header to the `Invoke-WebRequest` using the `-Headers` flag, s
 
 So much like question 8 when we got the token, Question 10 requires us to collect the token, and pass it in as a cookie value `mfa_token` to a specific endpoint.  If attempting to do it in separate commands, you will get a timeout error, stating that the codes expire every 2 seconds - likely faster than you can manually copy and paste the values.
 
-```text
+```powershell
 $username = "admin" ; $password = "admin"; $baseurl = "http://127.0.0.1:1225";  $uri = "/tokens/4216B4FAF4391EE4D3E0EC53A372B2F24876ED5D124FE08E227F84D687A7E06C"; $cred = New-Object System.Management.Automation.PSCredential($username, (ConvertTo-SecureString $password -AsPlainText -Force)); $mfatoken= Invoke-WebRequest -Uri $baseurl$uri -Authentication Basic -Credential $cred -AllowUnencryptedAuthentication -Headers @{"Cookie" = "token=5f8dd236f862f4507835b0e418907ffc"} | Select Links |ForEach-Object { $_.Links.href | Write-Output }; Invoke-WebRequest -Uri $baseurl"/mfa_validate/4216B4FAF4391EE4D3E0EC53A372B2F24876ED5D124FE08E227F84D687A7E06C" -Authentication Basic -Credential $cred -AllowUnencryptedAuthentication -Headers @{"Cookie" = "token=5f8dd236f862f4507835b0e418907ffc; mfa_token=$mfatoken"} | Select-Object -ExpandProperty Content
 ```
+{: data-commands="1" }
 
 ##### Powershell in Plain English {#powershell-in-plain-english-6}
 
@@ -546,15 +566,17 @@ The next command is another `Invoke-WebRequest`, this time connecting to the `/m
 
 Take the base64 string provided in the server response, and wrap it in base64 decode command in the string below.
 
-```text
+```powershell
 [System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String("Q29ycmVjdCBUb2tlbiBzdXBwbGllZCwgeW91IGFyZSBncmFudGVkIGFjY2VzcyB0byB0aGUgc25vdyBjYW5ub24gdGVybWluYWwuIEhlcmUgaXMgeW91ciBwZXJzb25hbCBwYXNzd29yZCBmb3IgYWNjZXNzOiBTbm93TGVvcGFyZDJSZWFkeUZvckFjdGlvbg=="))
 ```
+{: data-commands="1" }
 
 The decoded string is displayed, along with a message in the game that you've completed the objective.  Additonally the decoded value is displayed within the console:
 
 ```text
 Correct Token supplied, you are granted access to the snow cannon terminal. Here is your personal password for access: SnowLeopard2ReadyForAction
 ```
+{: data-label="Output" }
 
 ##### Powershell in Plain English {#powershell-in-plain-english-7}
 
@@ -579,10 +601,11 @@ In the initial attempts to the solution, the last `iwr` looked as follows inside
 ```powershell
 Invoke-WebRequest -Uri $baseurl"/mfa_validate/$sha256sum" -Authentication Basic -Credential $cred -AllowUnencryptedAuthentication -Headers @{"Cookie" = "token=$token; mfa_token=$mfatoken"}| Select-Object -ExpandProperty Content
 ```
+{: data-commands="1" }
 
 Which would've returned nothing insightful within the Server's content response.
 
-```text
+```html
 <h1>[*] Setting cookie attempts</h1>
 <h1>[*] Setting cookie attempts</h1>
 <h1>[*] Setting cookie attempts</h1>
@@ -599,12 +622,14 @@ Connection     {close}
 Content-Type   {text/html; charset=utf-8}
 Content-Length {36}
 ```
+{: data-label="HTTP headers" }
 
 The server provides a cookie value of `attempts=c25ha2VvaWwK01` . Hardcoding that cookie into our last request, again focusing on the Server headers would have the last line of the script be:
 
 ```powershell
 Invoke-WebRequest -Uri $baseurl"/mfa_validate/$sha256sum" -Authentication Basic -Credential $cred -AllowUnencryptedAuthentication -Headers @{"Cookie" = "token=$token; mfa_token=$mfatoken; attempts=c25ha2VvaWwK01"}| Select-Object -ExpandProperty Headers
 ```
+{: data-commands="1" }
 
 And returns an updated cookie value of `attempts=c25ha2VvaWwK02`, indicating the cookie is updated sequentially.  We can use that assumption to set a high numbered cookie value in our script to bypass the "EDR", which is what's below in the solution script.
 
@@ -639,7 +664,7 @@ Get-Content -Path ./token_overview.csv -TotalCount 49 | Select-Object -Skip 1 | 
 
 Nested within the output, attempting every token is the successful completion of the objective, along with a passphrase, `WombleysProductionLineShallPrevail`:
 
-```text
+```html
 <-- Truncated for Brevity -->
 <h1>[-] ERROR: Access Denied</h1><br> [!] Logging access attempts
 <h1>[+] Success, defense mechanisms deactivated.</h1><br>Administrator Token supplied, You are able to control the production and deployment of the snow cannons. May the best elves win: WombleysProductionLineShallPrevail</p>
@@ -677,7 +702,7 @@ The walkthrough for Silver more straightforward.  It helps to read through the c
 
 The first 48 lines of the `preload()` function - lines 48-80 - give a good idea of the objects within the game.  Line 56 mentions an `ice_wall`.  Edit lines 1755 and 1756, changing the value after `GAME_HEIGHT` from `250` to `750`.
 
-```text
+```javascript
 this.createObjectCenteredAtXOnCanvas(this.bgcanvas, 'ice_wall', GAME_WIDTH / 2, GAME_HEIGHT - 750, 0.35, 1);
         this.createObjectCenteredAtXOnCanvas(this.bgcanvasBackup, 'ice_wall', GAME_WIDTH / 2, GAME_HEIGHT - 750, 0.35, 1);
 ```
@@ -700,7 +725,7 @@ Revisit the locally edited code, analyzing the first 48 lines of the `preload()`
 
 Continue to analyze the source code, looking for references to the bomber. Line 420 is interesting:
 
-```text
+```javascript
 this.moasb = () => { this.ws.sendMessage({ type: 'moasb' }) };
 ```
 
@@ -710,7 +735,7 @@ However, it doesn't appear to be called anywhere else within the code base.  Per
 
 Further down within the code, starting on line 1289 within the `calcSnowballTrajectory()` function is a reference to a literal `snowball` object (pun intended).
 
-```text
+```javascript
 let snowball = {
                 "type": "snowballp",
                 "x": snowBallPosition.x,
@@ -780,6 +805,7 @@ First multi-query we need:
 ```text
 Employees | where name=='Angel Candysalt' | project email_addr
 ```
+{: data-label="KQL" }
 
 Returns Angel's e-mail address: `angel_candysalt@santaworkshopgeeseislands.org`
 
@@ -788,6 +814,7 @@ Which can be used in a separate query: `angel_candysalt@santaworkshopgeeseisland
 ```text
 Email | where recipient == "angel_candysalt@santaworkshopgeeseislands.org" | count
 ```
+{: data-label="KQL" }
 
 Answer: `31`
 
@@ -798,6 +825,7 @@ Determine the number of distinct recipients of an e-mail from `twinkle_frostingt
 ```text
 Email | where sender == "twinkle_frostington@santaworkshopgeeseislands.org" | distinct recipient | count
 ```
+{: data-label="KQL" }
 
 Answer: `32`
 
@@ -812,6 +840,7 @@ Employees | where name == "Twinkle Frostington" | project ip_addr
 # Get Number of distinct websites
 OutboundNetworkEvents | where src_ip == "10.10.0.36" | count
 ```
+{: data-label="KQL" }
 
 Answer: `4`
 
@@ -831,6 +860,7 @@ Determine the number of DNS Queries users who have Twinkle in their name made.
 let twinkle = Employees| where name has "Twinkle" | distinct ip_addr;
 OutboundNetworkEvents| where src_ip in (twinkle) | distinct url | count
 ```
+{: data-label="KQL" }
 
 Answer: `8`
 
@@ -847,6 +877,7 @@ The investigation begins into the phishing attack.  There was an email with the 
 ```text
 Email | where subject contains "surrender" | distinct sender
 ```
+{: data-label="KQL" }
 
 Answer: `surrender@northpolemail.com`
 
@@ -857,6 +888,7 @@ Determine how many elves received the phishing e-mail. We need to ensure there a
 ```text
 Email | where subject contains "surrender"  | distinct recipient | count
 ```
+{: data-label="KQL" }
 
 Answer:`22`
 
@@ -867,6 +899,7 @@ Determine the name of the filename distributed in the phishing campaign.
 ```text
 Email | where subject contains "surrender" | distinct link
 ```
+{: data-label="KQL" }
 
 Answer: `Team_Wombley_Surrender.doc`
 
@@ -883,6 +916,7 @@ Employees
 | project name, ip_addr, hostname, timestamp // project returns only the information you select
 | sort by timestamp asc //sorts time ascending
 ```
+{: data-label="KQL" }
 
 Answer: `Joyelle Tinseltoe` - who clicked on the link at approximately 11/27/2024 at 14:11:45 UTC from the computer with a hostname of `Elf-Lap-W-Tinseltoe`.
 
@@ -896,6 +930,7 @@ ProcessEvents
 | where hostname == "Elf-Lap-W-Tinseltoe"
 | sort by timestamp asc
 ```
+{: data-label="KQL" }
 
 Answer: `keylogger.exe`
 
@@ -910,6 +945,7 @@ let flag = "keylogger.exe";
 let base64_encoded = base64_encode_tostring(flag);
 print base64_encoded
 ```
+{: data-label="KQL" }
 
 Answer: `a2V5bG9nZ2VyLmV4ZQ==`
 
@@ -930,6 +966,7 @@ AuthenticationEvents
 | where FailedAttempts >= 5
 | sort by FailedAttempts desc
 ```
+{: data-label="KQL" }
 
 Answer: `59.171.58.12`
 
@@ -943,6 +980,7 @@ AuthenticationEvents
 | distinct username
 | count
 ```
+{: data-label="KQL" }
 
 Answer: `23`
 
@@ -955,6 +993,7 @@ AuthenticationEvents
 | where result == "Successful Login" and src_ip == "59.171.58.12"
 | distinct description
 ```
+{: data-label="KQL" }
 
 Answer: `RDP`
 
@@ -966,6 +1005,7 @@ Analyze the `ProcessEvents` table to determine what file was exfiltrated from Al
 // let logintime = AuthenticationEvents | where result == "Successful Login" and src_ip == "59.171.58.12" and hostname in (computer) | project timestamp;
 ProcessEvents | where hostname in (computer) | where timestamp between(datetime("2024-12-11T01:39:50Z") .. datetime("2024-12-30T01:39:50Z")) | sort by timestamp asc
 ```
+{: data-label="KQL" }
 
 There were 21 events between the login and Christmas Eve,  The data exfiltration occurs on `12/16/2024 15:51:52 UTC`, where a `copy` command copys a local zip file to a `wocube` file shar
 
@@ -995,6 +1035,7 @@ Determine the timestamp of when Noel Boetie received e-mails about a security br
 let noel_email = Employees| where name contains "Noel" | project email_addr;
 Email | where recipient in (noel_email) and subject contains "breach" | sort by timestamp asc;
 ```
+{: data-label="KQL" }
 
 Answer: `2024-12-12T14:48:55Z`
 
@@ -1006,6 +1047,7 @@ The timestamp for when the link was clicked can be determined by looking at the 
 let noel_comp = Employees| where name contains "Noel" | project ip_addr;
 OutboundNetworkEvents| where url == "https://holidaybargainhunt.io/published/files/files/echo.exe" and src_ip in (noel_comp)
 ```
+{: data-label="KQL" }
 
 Answer: `2024-12-12T15:13:55Z`
 
@@ -1016,6 +1058,7 @@ The IP address of the Domain can be found on the `PassiveDns` table, using the d
 ```text
 PassiveDns | where domain == 'holidaybargainhunt.io' | distinct ip
 ```
+{: data-label="KQL" }
 
 Answer: `182.56.23.122`
 
@@ -1027,6 +1070,7 @@ Investigate the `AuthenticationEvents` from the `182.56.23.122` external IP addr
 let susIPaddr = PassiveDns | where domain == 'holidaybargainhunt.io' | distinct ip;
 AuthenticationEvents | where src_ip in (susIPaddr) | project hostname;
 ```
+{: data-label="KQL" }
 
 Answer: `WebApp-ElvesWorkshop`
 
@@ -1040,6 +1084,7 @@ let vitcimhost = AuthenticationEvents | where src_ip in (susIPaddr) | project ho
 // let victim_datetime = AuthenticationEvents | where src_ip in (susIPaddr) | project timestamp;  // don't need to uncomment this, but this is the query used to produce the datetimestamp string for the next query
 ProcessEvents | where hostname in (vitcimhost) and timestamp >= datetime('2024-11-29T12:25:03Z') | project process_commandline, timestamp | sort by timestamp asc
 ```
+{: data-label="KQL" }
 
 Answer: `Invoke-Mimikatz.ps1`
 
@@ -1051,6 +1096,7 @@ Revisit Noel's computer and determine when the malicious file downloaded by Noel
 let noel_comp = Employees| where name contains "Noel" | project hostname;
 ProcessEvents | where hostname in (noel_comp) and process_commandline contains "echo.exe"
 ```
+{: data-label="KQL" }
 
 Answer: `2024-12-12T15:14:38Z`
 
@@ -1061,6 +1107,7 @@ The domain that downloaded the `holidaycandy.hta` file.
 ```text
 OutboundNetworkEvents| where url contains "holidaycandy.hta" | distinct url
 ```
+{: data-label="KQL" }
 
 Answer: `compromisedchristmastoys.com`
 
@@ -1072,6 +1119,7 @@ Determine what the first file that was created after the `frosty.zip` was unzipp
 let noel_comp = Employees| where name contains "Noel" | project hostname;
 ProcessEvents | where hostname in (noel_comp) and timestamp >= datetime('2024-12-12T15:14:38Z')
 ```
+{: data-label="KQL" }
 
 The second to last line specifies the unzipping of the file. The very last line in the query output displays a Registry entry specifying the executable.
 

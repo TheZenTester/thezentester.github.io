@@ -116,7 +116,7 @@ Use Developer Tools in a browser of your choosing, to analyze JavaScript and use
 
 After completing the entire Prologue, I realized I didn't complete the Silver level.  This was as simple as playing the game by itself and winning.  For those Connections aficionados, you might get away with it. Instead, looking at the same source code mentioned in the Gold solution, I pulled together a quick python script.  The words for each level were stored in a dictionary (`wordSets`), and the pairs were specified in the `correctSets` array.
 
-```text
+```python
 #! /usr/bin/env python3
 wordSets = {
             1: ["Tinsel", "Sleigh", "Belafonte", "Bag", "Comet", "Garland", "Jingle Bells", "Mittens", "Vixen", "Gifts", "Star", "Crosby", "White Christmas", "Prancer", "Lights", "Blitzen"],
@@ -168,6 +168,7 @@ Round 4:
     Grouping 3 - Ethernet, PPP, IEEE 802.11, ARP
     Grouping 4 - HTTP, FTP, SMTP, DNS
 ```
+{: data-commands="1" }
 
 ### Objective: Elf Minder 9000 {#objective-elf-minder-9000}
 

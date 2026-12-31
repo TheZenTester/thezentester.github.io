@@ -28,6 +28,7 @@ Assuming you have an AppLocker policy set, run from an administrative PowerShell
 ```powershell
 Get-AppLockerPolicy -Xml -Effective > \\192.168.1.20\visualstudio\files\reg.xml
 ```
+{: data-commands="1" }
 
 > Note: I mention running from an administrative powershell session because that was what the documentation online stated.  However, see the output below of the two files - one run in a regular powershell session (`reg.xml`), and one run from an admin powershell session (`admin.xml`). Both are the same file.
 
@@ -39,6 +40,7 @@ Algorithm       Hash                                                            
 MD5             42FF29389B791C52A2F9A3E214FE1013                                       C:\Users\student\admin.xml
 MD5             42FF29389B791C52A2F9A3E214FE1013                                       C:\Users\student\reg.xml
 ```
+{: data-commands="1" }
 
 ### Import AppLocker Policy via PowerShell {#import-applocker-policy-via-powershell}
 
@@ -48,6 +50,7 @@ Instead of using the `Get-AppLockerPolicy` , we'll use the `Set-AppLockerPolicy`
 # Run from an administrative powershell session (required)
 Set-AppLockerPolicy -XMLPolicy \\192.168.1.20\visualstudio\files\applocker_defaultpolicy.xml
 ```
+{: data-commands="2" }
 
 Afterwards, don't forget to run `gpupdate /force` , from PowerShell, or a command prompt.
 
