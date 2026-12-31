@@ -10,9 +10,8 @@ author: thezentester
 slug: hhc-2022-cloud-ring-walkthrough
 redirect_from:
 - /hhc-2022-cloud-ring-walkthrough/
-tags:
-- Holiday Hack Challenge
-- CTFs
+categories: [CTFs]
+tags: [Holiday Hack Challenge, HHC 2022, SANS]
 ---
 
 <h2 id="41-aws-cli-intro">4.1 AWS CLI Intro</h2>

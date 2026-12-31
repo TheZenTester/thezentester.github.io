@@ -10,10 +10,8 @@ author: thezentester
 slug: 2024-holiday-hack-challenge-act-i
 redirect_from:
 - /2024-holiday-hack-challenge-act-i/
-tags:
-- 2024HHC
-- Holiday Hack Challenge
-- SANS
+categories: [CTFs]
+tags: [Holiday Hack Challenge, HHC 2024, SANS]
 ---
 
 We continue on the journey for the 2024 Holiday Hack Challenge, after completing the [Prologue](/posts/2024-holiday-hack-challenge-prologue/).

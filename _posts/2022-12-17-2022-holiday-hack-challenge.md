@@ -9,9 +9,8 @@ author: thezentester
 slug: 2022-holiday-hack-challenge
 redirect_from:
 - /2022-holiday-hack-challenge/
-tags:
-- Holiday Hack Challenge
-- CTFs
+categories: [CTFs]
+tags: [Holiday Hack Challenge, HHC 2022, SANS]
 ---
 
 It's that time of year - the Holiday Hack Challenge is upon us! For the the uninitiated, it's an annual SANS' annual *free* CTF, that is fun for all skill levels.  Below are some tips on how to sign up, as well as words of encouragement if you're hesitating at all.  One of the best parts about cybersecurity is how gamified it can be - so you actually have fun while learning. Be sure to jump in and enjoy SANS' gift to the community!

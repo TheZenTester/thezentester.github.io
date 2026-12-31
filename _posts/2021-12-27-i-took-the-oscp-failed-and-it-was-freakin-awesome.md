@@ -10,6 +10,8 @@ author: thezentester
 slug: i-took-the-oscp-failed-and-it-was-freakin-awesome
 redirect_from:
 - /i-took-the-oscp-failed-and-it-was-freakin-awesome/
+categories: [Personal]
+tags: [OSCP, Certifications, Career]
 ---
 
 I failed. I signed up for lab access to formally begin my PWK (Pentesting with Kali) training with Offensive Security on July 3rd.  After 166 days, over 503 hours of studying, pwning 47 boxes in the PWK labs, reading/watching the courseware countless times, I took the OSCP exam, and I failed.  It was the first time I had failed a professional certification exam and it stung.

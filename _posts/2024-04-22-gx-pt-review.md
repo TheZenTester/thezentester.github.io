@@ -10,8 +10,8 @@ author: thezentester
 slug: gx-pt-review
 redirect_from:
 - /gx-pt-review/
-tags:
-- SANS
+categories: [Reviews]
+tags: [GX-PT, Certifications, SANS]
 ---
 
 My reflections on taking the new GIAC Applied Knowledge Certification - the [GX-PT](https://www.giac.org/certifications/experienced-penetration-tester-gxpt/).  I had the honor of being able to beta test the exam, twice.  First, back in July, where I and everyone else who took it failed 😆, and most recently this past week.

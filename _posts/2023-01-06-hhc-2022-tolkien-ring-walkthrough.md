@@ -10,9 +10,8 @@ author: thezentester
 slug: hhc-2022-tolkien-ring-walkthrough
 redirect_from:
 - /hhc-2022-tolkien-ring-walkthrough/
-tags:
-- Holiday Hack Challenge
-- CTFs
+categories: [CTFs]
+tags: [Holiday Hack Challenge, HHC 2022, SANS]
 ---
 
 ## Navigation Shortcut {#navigation-shortcut}

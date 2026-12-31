@@ -10,9 +10,8 @@ author: thezentester
 slug: hhc-elfen-ring-walkthrough
 redirect_from:
 - /hhc-elfen-ring-walkthrough/
-tags:
-- Holiday Hack Challenge
-- CTFs
+categories: [CTFs]
+tags: [Holiday Hack Challenge, HHC 2022, SANS]
 ---
 
 <h2 id="21-clone-with-a-difference">2.1 Clone with a Difference</h2>

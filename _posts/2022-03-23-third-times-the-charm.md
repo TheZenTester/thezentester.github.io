@@ -9,6 +9,8 @@ author: thezentester
 slug: third-times-the-charm
 redirect_from:
 - /third-times-the-charm/
+categories: [Personal]
+tags: [OSCP, Certifications, Career]
 ---
 
 After 260 days, 740 hours of studying, and 3 exam attempts I can proudly say I am OSCP certified!  It took longer than anticipated, and the journey was not what I envisioned when I started a little over 8 1/2 months ago.  It took pwning 49 PWK Lab Machines, 26.5 Proving Grounds (PG) Practice machines,  watching 77 [ippsec](https://www.youtube.com/c/ippsec) videos, and 120+ hours of PWK Exercises and Lab Report creation in order to get 80 points to pass the exam.

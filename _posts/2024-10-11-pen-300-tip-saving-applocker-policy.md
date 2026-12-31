@@ -8,9 +8,8 @@ author: thezentester
 slug: pen-300-tip-saving-applocker-policy
 redirect_from:
 - /pen-300-tip-saving-applocker-policy/
-tags:
-- OSEP
-- PEN-300
+categories: [Guides]
+tags: [Windows, PEN-300, OSEP]
 ---
 
 I've been working on the PEN-300 courseware over the past ~5 months or so.  I was fortunate enough to get a free LearnOne subscription through work. I'd say tl;dr I'm actually surprised with how fun the course has been.  I actually may be enjoying it more than PEN-200/OSCP.

@@ -11,6 +11,8 @@ author: thezentester
 slug: how-to-setup-i3-on-a-kali-vm-for-vmware-fusion
 redirect_from:
 - /how-to-setup-i3-on-a-kali-vm-for-vmware-fusion/
+categories: [Guides]
+tags: [Kali Linux, Tools]
 ---
 
 This post is intended to help out anyone who's looking to setup i3 with Kali Linux, specifically useful for anyone running Kali on a Mac using VMWare Fusion.  This was a collection of what I pieced together from other various sources, distilled into a [GitHub repo](https://github.com/TheZenTester/i3-poly-for-kali-mac) for easy use.  The blog post really just details the journey to the final product, and some of my reasonings behind it's final state.  I figured out my configuration a few months back, and procrastinated on writing the blog post.  However, this is my effort in trying to get into the habit of posting more, even if it might seem useless to most.  I've learned so much from random blog posts that explain what I now realize to be "simple" concepts, but at the time were mind boggling to me, so this is my effort in giving back to the community.

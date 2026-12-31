@@ -10,6 +10,8 @@ author: thezentester
 slug: hhc-2022-web-ring-walkthrough
 redirect_from:
 - /hhc-2022-web-ring-walkthrough/
+categories: [CTFs]
+tags: [Holiday Hack Challenge, HHC 2022, SANS]
 ---
 
 <h2 id="31-naughty-ip">3.1 Naughty IP</h2>

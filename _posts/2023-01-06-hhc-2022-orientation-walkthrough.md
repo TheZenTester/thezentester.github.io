@@ -10,9 +10,8 @@ author: thezentester
 slug: hhc-2022-orientation-walkthrough
 redirect_from:
 - /hhc-2022-orientation-walkthrough/
-tags:
-- Holiday Hack Challenge
-- CTFs
+categories: [CTFs]
+tags: [Holiday Hack Challenge, HHC 2022, SANS]
 ---
 
 Walkthrough for the easiest leg of the journey, but they are objectives regardless!

@@ -10,9 +10,8 @@ author: thezentester
 slug: 2024-holiday-hack-challenge-intro
 redirect_from:
 - /2024-holiday-hack-challenge-intro/
-tags:
-- Holiday Hack Challenge
-- SANS
+categories: [CTFs]
+tags: [Holiday Hack Challenge, HHC 2024, SANS]
 ---
 
 The holidays are fast approaching.  Yes, it's November, but Christmas decorations have been in stores for over a month (lookin at you Costco...).  Most importantly, the 2024 Holiday Hack Challenge (HHC) is ramping up! There are a few changes this year which I'll touch on.

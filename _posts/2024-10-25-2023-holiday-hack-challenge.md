@@ -10,9 +10,8 @@ author: thezentester
 slug: 2023-holiday-hack-challenge
 redirect_from:
 - /2023-holiday-hack-challenge/
-tags:
-- CTFs
-- SANS
+categories: [CTFs]
+tags: [Holiday Hack Challenge, HHC 2023, SANS]
 ---
 
 Kinda like how Costco starts selling Christmas stuff too early, here's my Holiday Hack Challenge walkthrough - but for 2023.  In all honestly, I was prepping for the upcoming 2024 Holiday Hack Challenge, [which starts on Nov 7th, 2024](https://www.sans.org/mlp/holiday-hack-challenge-2024/) - and I realized I never posted my walkthrough from the 2023 challenge! Below is the walkthrough I wrote up, in the form of a penetration test report, with each challenge a pentest "finding".  I was able to submit this report for an internal competition at work and win a free SANS course!

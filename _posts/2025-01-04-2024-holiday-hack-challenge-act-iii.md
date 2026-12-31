@@ -10,11 +10,8 @@ author: thezentester
 slug: 2024-holiday-hack-challenge-act-iii
 redirect_from:
 - /2024-holiday-hack-challenge-act-iii/
-tags:
-- 2024HHC
-- CTFs
-- Holiday Hack Challenge
-- SANS
+categories: [CTFs]
+tags: [Holiday Hack Challenge, HHC 2024, SANS]
 ---
 
 We continue with the holiday season's best Cyber Range/CTF - Holiday Hack - walking through the solutions for the final act of the 2024 HHC.  If you need solutions for the earlier challenges, or an overview of what HHC is - see the links below.

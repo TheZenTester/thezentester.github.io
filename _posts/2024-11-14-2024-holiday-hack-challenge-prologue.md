@@ -10,10 +10,8 @@ author: thezentester
 slug: 2024-holiday-hack-challenge-prologue
 redirect_from:
 - /2024-holiday-hack-challenge-prologue/
-tags:
-- Holiday Hack Challenge
-- 2024HHC
-- SANS
+categories: [CTFs]
+tags: [Holiday Hack Challenge, HHC 2024, SANS]
 ---
 
 A new Holiday season means... a new Holiday Hack Challenge! I've completed the challenges each of the past two years. This year's is slightly different, in that the solutions are allowed to be posted this year earlier than year's past - 7 days after each challenge release date.  You can read more about that in the[ previous blog post](/posts/2024-holiday-hack-challenge-intro/).  Since this section is the Prologue, it's been released on November 14th.

@@ -10,9 +10,8 @@ author: thezentester
 slug: hhc-2022-ring-of-fire-walkthrough
 redirect_from:
 - /hhc-2022-ring-of-fire-walkthrough/
-tags:
-- Holiday Hack Challenge
-- CTFs
+categories: [CTFs]
+tags: [Holiday Hack Challenge, HHC 2022, SANS]
 ---
 
 These set of challenges will be *unique* to each user - meaning many of the values used throughout the walkthroughs are tied to the user's Wallet Address, Key, and other related values. **It is likely that copying and pasting commands verbatim from this walkthrough will NOT lead to a valid answer**.  Be sure to follow the instructions carefully.  If you do, you will receive much GLORRRYYYYYYYY!

@@ -11,10 +11,8 @@ author: thezentester
 slug: htb-pro-labs-offshore-a-review
 redirect_from:
 - /htb-pro-labs-offshore-a-review/
-tags:
-- CTFs
-- HackTheBox
-- ProLabs
+categories: [Reviews]
+tags: [Hack The Box, Active Directory]
 ---
 
 I wanted to share my thoughts after completing one of HackTheBox's Pro Labs - Offshore.  I was going through a sequence of penetration tests which didn't involve much Active Directory testing.  Offshore was a great supplement - giving me an opportunity to stay fresh and even augment some of my skills around an Active Directory Penetration Test.  Below are my thoughts - pros, cons, and a quick intro for those unfamiliar.

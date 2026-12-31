@@ -11,6 +11,8 @@ author: thezentester
 slug: mind-funk-to-mind-map-kerberos
 redirect_from:
 - /mind-funk-to-mind-map-kerberos/
+categories: [Guides]
+tags: [Kerberos, Active Directory]
 ---
 
 I found myself bamboozled at many points throughout the journey of learning about Windows Kerberos Authentication.  It's obviously a topic that's been written about [ad nauseam](https://www.google.com/search?q=kerberos+mind+map&client=ubuntu-sn&hs=rM0&sca_esv=567ab18d067741e3&channel=fs&ei=sOaKZ4_SLonN0PEP_tmssAo&ved=0ahUKEwiP6rq08_2KAxWJJjQIHf4sC6YQ4dUDCBA&uact=5&oq=kerberos+mind+map&gs_lp=Egxnd3Mtd2l6LXNlcnAiEWtlcmJlcm9zIG1pbmQgbWFwMgUQIRigATIFECEYoAEyBRAhGKABMgUQIRirAkjFE1DYB1iWEnADeAGQAQCYAd0BoAHdFaoBBjAuMTYuMbgBA8gBAPgBAZgCFKAC6RbCAgoQABiwAxjWBBhHwgIKEAAYgAQYQxiKBcICERAuGIAEGLEDGNEDGIMBGMcBwgIFEAAYgATCAggQLhiABBixA8ICCxAAGIAEGLEDGIMBwgINEAAYgAQYsQMYQxiKBcICCBAAGIAEGLEDwgILEAAYgAQYkQIYigXCAg4QABiABBiRAhjHAxiKBcICCxAAGIAEGIYDGIoFwgIGEAAYFhgewgIFECEYnwWYAwCIBgGQBgiSBwYzLjE2LjGgB5F3&sclient=gws-wiz-serp), given it's prevalence in enterprise networks.  There are [tons](https://www.hackthebox.com/blog/what-is-kerberos-authentication) [of](https://www.varonis.com/blog/kerberos-authentication-explained) [articles](https://www.pingidentity.com/en/resources/identity-fundamentals/authentication-authorization-protocols/kerberos.html), some better than others.  Visual representations, presentations with [useful metaphors](https://shenaniganslabs.io/media/Constructing%20Kerberos%20Attacks%20with%20Delegation%20Primitives.pdf), even a [mind map](https://www.reddit.com/r/cissp/comments/1fe4blm/kerberos_mind_map/).  Heck, name your favorite AI chatbot, and I'm sure you'll get plenty of additional ad-hoc writeups. Just be careful of hallucinations!

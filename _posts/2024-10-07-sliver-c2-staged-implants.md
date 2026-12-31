@@ -11,8 +11,8 @@ author: thezentester
 slug: sliver-c2-staged-implants
 redirect_from:
 - /sliver-c2-staged-implants/
-tags:
-- OSEP
+categories: [Guides]
+tags: [Sliver, Tools, OSEP]
 ---
 
 Sliver is an open source Command and Control (C2) Implant framework written in Golang originally developed by BishopFox.  In this post we're going to go over how to leverage stagers.  In my preparations for the OSEP, I learned it was useful to leverage C2s.  Some of the courseware references legacy C2s which have been abandoned for years.  This post covers some of the lessons I've learned while using Sliver.

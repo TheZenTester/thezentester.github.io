@@ -9,8 +9,8 @@ author: thezentester
 slug: curi-oddity-trusted-domain-object-password-rotation
 redirect_from:
 - /curi-oddity-trusted-domain-object-password-rotation/
-tags:
-- PEN-300
+categories: [Guides]
+tags: [Active Directory, PEN-300]
 ---
 
 In my review of the PEN-300 course, and overall research of supplemental information, I found a peculiarity within the lab environment. Don't worry Offsec lawyers - I'm not sharing any course content or trade secrets - so plz don't sue. This is a short write up of the odd behavior, which bugged me so much I had to figure out what was going on - hence, the"curioddity" title.
