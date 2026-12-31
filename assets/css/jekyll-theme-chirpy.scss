@@ -312,3 +312,32 @@
     li a { display: block; padding: 0; }
   }
 }
+
+// Obsidian callouts exported by tools/post.
+.content .zt-callout {
+  --accent: var(--link-color);
+  margin: 1.25rem 0;
+  padding: .85rem 1.15rem;
+  border-inline-start: .22rem solid var(--accent);
+  border-radius: .4rem;
+  background: color-mix(in srgb, var(--accent) 7%, var(--main-bg));
+
+  &.zt-tip { --accent: var(--zt-lime, #317014); }
+  &.zt-warning { --accent: var(--zt-warning, #925000); }
+  &.zt-danger { --accent: var(--zt-danger, #af2438); }
+  &.zt-example { --accent: var(--zt-pink, #8039a8); }
+
+  > .zt-callout-title {
+    color: var(--accent);
+    font-weight: 700;
+    margin: 0 0 .45rem;
+  }
+
+  > summary { cursor: pointer; }
+  &:not([open]) > summary, > :last-child { margin-bottom: 0; }
+}
+
+:root[data-bs-theme='dark'] .zt-callout {
+  --zt-warning: #ffca77;
+  --zt-danger: #ff91a1;
+}
