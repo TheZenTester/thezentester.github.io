@@ -1,0 +1,141 @@
+---
+---
+
+@use 'abstracts/variables' with (
+  $theme: '{{ site.theme_mode }}'
+);
+
+/* prettier-ignore */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+// ZT 03a uses Chirpy's resolved mode, including a reader's saved preference.
+:root[data-bs-theme='dark'] {
+  --zt-lime: #c9fb19;
+  --zt-magenta: #dc03fd;
+  --zt-pink: #f397ff;
+
+  --main-bg: #081223;
+  --main-border-color: #213853;
+  --topbar-bg: rgb(8 18 35 / 88%);
+  --heading-color: #edf4ff;
+  --text-color: #cedaea;
+  --text-muted-color: #a4b5cc;
+  --text-muted-highlight-color: #d5e3f8;
+  --label-color: #bacbe2;
+  --link-color: #47e4fa;
+  --link-underline-color: #247591;
+  --blockquote-border-color: var(--zt-pink);
+  --blockquote-text-color: #b1c2da;
+
+  // Sidebar and mode menu
+  --site-title-color: var(--zt-lime);
+  --site-subtitle-color: var(--text-muted-color);
+  --avatar-border-color: #00e2fa;
+  --sidebar-bg: #0d192e;
+  --sidebar-hover-bg: #143148;
+  --sidebar-muted-color: #aabbd2;
+  --sidebar-active-color: var(--zt-lime);
+  --sidebar-border-color: var(--main-border-color);
+  --sidebar-btn-bg: var(--card-bg);
+  --sidebar-btn-color: #bccce1;
+  --menu-bg: var(--card-bg);
+  --menu-border-color: var(--main-border-color);
+  --menu-active-color: var(--zt-lime);
+  --menu-highlight-bg: var(--card-hover-bg);
+
+  // Cards, navigation and search
+  --card-bg: #10203a;
+  --card-hover-bg: #152b47;
+  --card-header-bg: var(--card-hover-bg);
+  --card-shadow: 0 0 0 1px var(--main-border-color), 0 6px 20px #03081222;
+  --post-list-text-color: var(--text-color);
+  --topbar-text-color: var(--text-muted-color);
+  --search-border-color: #394c66;
+  --search-icon-color: var(--text-muted-color);
+  --input-focus-border-color: var(--link-color);
+  --button-bg: var(--card-bg);
+  --btn-border-color: var(--main-border-color);
+  --btn-backtotop-border-color: var(--main-border-color);
+  --btn-paginator-hover-color: var(--card-hover-bg);
+  --btn-share-color: var(--text-muted-color);
+  --toc-highlight: var(--zt-lime);
+  --toc-popup-border-color: var(--main-border-color);
+  --tag-hover: var(--card-hover-bg);
+  --tag-border: #344c68;
+  --tag-shadow: var(--main-border-color);
+  --dash-color: var(--main-border-color);
+  --search-tag-bg: var(--card-bg);
+  --categories-border: var(--main-border-color);
+  --categories-hover-bg: var(--card-hover-bg);
+  --timeline-color: #334760;
+  --timeline-node-bg: var(--link-color);
+  --timeline-year-dot-color: var(--zt-magenta);
+
+  // Article tables and code
+  --tb-odd-bg: var(--card-bg);
+  --tb-even-bg: var(--main-bg);
+  --tb-border-color: var(--main-border-color);
+  --highlight-bg-color: #050d1b;
+  --highlighter-rouge-color: #8aebff;
+  --language-border-color: var(--main-border-color);
+  --code-header-text-color: var(--text-muted-color);
+  --code-header-icon-color: #93a8c4;
+  --code-header-muted-color: #3d5069;
+  --highlight-lineno-color: #8a9eb8;
+  --code-color: #dbe7f8;
+  --inline-code-bg: #79b4fe16;
+  --clipboard-checked-color: var(--zt-lime);
+
+  ::selection {
+    color: var(--main-bg);
+    background: #98dfed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--link-color);
+    outline-offset: 3px;
+  }
+
+  #sidebar .site-title {
+    text-decoration: underline var(--zt-magenta) 2px;
+    text-underline-offset: 0.21em;
+  }
+
+  #post-list .post-meta i,
+  #panel-wrapper h2.panel-heading,
+  #sidebar .nav-item.active i {
+    color: var(--link-color);
+  }
+
+  article .content h2 {
+    color: var(--zt-lime);
+  }
+
+  // Override Chirpy's fixed hover colors and backgrounds.
+  #post-list .card:hover .card-title,
+  .content a:not(.img-link):hover,
+  #archives a:hover,
+  #access-lastmod a:hover {
+    color: var(--zt-lime) !important;
+    border-bottom-color: currentColor;
+  }
+
+  .post-tag:hover,
+  #sidebar .sidebar-bottom a:hover {
+    color: var(--zt-pink) !important;
+  }
+
+  #archives li:nth-child(odd) {
+    background-image: linear-gradient(90deg, transparent, var(--card-bg) 15% 85%, transparent);
+  }
+
+  .highlight,
+  .highlight .w {
+    background-color: var(--highlight-bg-color);
+    color: var(--code-color);
+  }
+}
