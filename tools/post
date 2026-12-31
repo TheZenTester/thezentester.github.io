@@ -1,87 +1,94 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
-require 'fileutils'
 require 'json'
-require 'yaml'
+require 'tmpdir'
+require_relative 'writing/draft'
 
 Dir.chdir(File.expand_path('..', __dir__))
 
 USAGE = <<~TEXT
-  ./tools/post new "Post title"    Create a private draft and image folder
-  ./tools/post preview             Preview all drafts on http://127.0.0.1:4001
-  ./tools/post promote <slug>      Move one draft and its images into the site
+  ./tools/post init                Set up the local Obsidian vault
+  ./tools/post new "Post title"    Create a note and attachments folder
+  ./tools/post preview             Preview drafts on http://127.0.0.1:4001
+  ./tools/post promote <slug>      Prepare one post and archive its originals
 TEXT
 
-def check_slug(slug)
-  abort 'Use a slug with letters, numbers and single hyphens.' unless slug.match?(/\A[a-z0-9]+(-[a-z0-9]+)*\z/)
-  abort "A post with this slug already exists: #{slug}" if Dir.glob("_posts/????-??-??-#{slug}.*").any?
-  abort "Image folder already exists: #{slug}" if File.exist?("assets/img/posts/#{slug}")
+def setup_vault
+  FileUtils.mkdir_p(%w[_writing/.obsidian _writing/Drafts _writing/Published])
+  guide = '_writing/Start here.md'
+  FileUtils.cp('tools/writing/guide.md', guide) unless File.exist?(guide)
+  settings = '_writing/.obsidian/app.json'
+  return if File.exist?(settings)
+
+  # Use relative Markdown links to avoid ambiguity between similarly named images.
+  config = {
+    attachmentFolderPath: './attachments', useMarkdownLinks: true,
+    newLinkFormat: 'relative', livePreview: true, alwaysUpdateLinks: true
+  }
+  File.write(settings, JSON.pretty_generate(config) + "\n", mode: 'wx')
 end
 
 def new_draft(title)
-  slug = title.unicode_normalize(:nfkd).gsub(/\p{Mn}|['’]/, '').downcase.scan(/[a-z0-9]+/).join('-')
-  check_slug(slug)
-  path = "_drafts/#{slug}.md"
-  images = "_draft_media/#{slug}"
-  abort "Draft already exists: #{slug}" if File.exist?(path) || File.exist?(images)
+  draft = Writing::Draft.new(Writing.slugify(title))
+  abort "Draft already exists: #{draft.folder}" if File.exist?(draft.folder)
 
-  FileUtils.mkdir_p('_drafts')
-  FileUtils.mkdir_p(images)
+  FileUtils.mkdir_p("#{draft.folder}/attachments")
+  path = "#{draft.folder}/#{draft.slug}.md"
   File.open(path, 'wx') do |file|
     file.write <<~MARKDOWN
       ---
       title: #{title.to_json}
-      author: thezentester
-      categories: [] # Pick one of CTFs, Guides, Personal or Reviews
-      tags: [] # Subjects or series, e.g. [Active Directory, Kerberos]
-      # description: A short summary for the post list
-      media_subpath: /#{images}
-      # image: cover.png
-      render_with_liquid: false
+      categories: []
+      topics: []
+      description: ""
+      image: ""
       ---
 
     MARKDOWN
   end
-  puts "Draft: #{path}", "Images: #{images}/", 'Preview: ./tools/post preview',
-       "When ready: ./tools/post promote #{slug}"
+  puts "Open #{path} in Obsidian.", 'Preview: ./tools/post preview',
+       "When ready: ./tools/post promote #{draft.slug}"
 end
 
 def promote(slug)
-  check_slug(slug)
-  path = "_drafts/#{slug}.md"
-  abort "No draft at #{path}" unless File.file?(path)
-  draft = File.read(path)
-  parts = draft.match(/\A---\r?\n(.*?)^---[ \t]*\r?\n(.*)\z/m)
-  abort 'Expected YAML front matter between two --- lines.' unless parts
-  header, body = parts.captures
-  data = YAML.safe_load(header)
-  abort 'Add a title and some content first.' unless data.is_a?(Hash) && !data['title'].to_s.strip.empty? && !body.strip.empty?
-
-  source = "_draft_media/#{slug}"
-  target = "assets/img/posts/#{slug}"
-  abort "Expected media_subpath: /#{source}" unless data['media_subpath'] == "/#{source}"
-  header.sub!(/^media_subpath:.*$/, "media_subpath: /#{target}")
+  draft = Writing::Draft.new(slug)
+  archive = "_writing/Published/#{slug}"
+  abort "Already archived: #{archive}" if File.exist?(archive)
   ENV['TZ'] = YAML.safe_load_file('_config.yml').fetch('timezone')
   now = Time.now
   post = "_posts/#{now.strftime('%F')}-#{slug}.md"
-  abort 'Remove the draft date. Promotion sets it automatically.' if data.key?('date')
-  File.open(post, 'wx') do |file|
-    file.write("---\ndate: #{now.strftime('%F %T %z')}\n#{header}---\n#{body}")
+
+  # Finish all validation and image processing before changing the site.
+  Dir.mktmpdir('export-', '_writing') do |stage|
+    markdown = draft.convert(stage, date: now)
+    File.write("#{stage}/post.md", markdown)
+    images = "#{stage}/#{draft.media}"
+    FileUtils.mkdir_p(File.dirname(draft.media)) if Dir.exist?(images)
+    begin
+      File.rename(images, draft.media) if Dir.exist?(images)
+      File.rename("#{stage}/post.md", post)
+      File.rename(draft.folder, archive)
+    rescue SystemCallError
+      File.rename(post, "#{stage}/post.md") if File.exist?(post) && !File.exist?("#{stage}/post.md")
+      File.rename(draft.media, images) if Dir.exist?(draft.media) && !Dir.exist?(images)
+      raise
+    end
   end
-  if Dir.exist?(source)
-    FileUtils.mkdir_p(File.dirname(target))
-    File.rename(source, target)
-  end
-  File.delete(path)
-  puts "Ready for review: #{post}", 'Run ./tools/test.sh before committing. Nothing has been pushed.'
+  puts "Ready for review: #{post}", "Originals: #{archive}/",
+       'Run ./tools/test.sh and git status --short. Nothing was committed or pushed.'
 end
 
 begin
   case ARGV
+  in ['init']
+    setup_vault
+    puts "Open folder as vault in Obsidian: #{File.expand_path('_writing')}"
   in ['new', title]
+    setup_vault
     new_draft(title)
   in ['preview']
+    setup_vault
     exec({'JEKYLL_ENV' => 'development'}, 'bundle', 'exec', 'jekyll', 'serve',
          '--config', '_config.yml,tools/drafts.yml', '--livereload', '--livereload-port', '35730')
   in ['promote', slug]
@@ -91,6 +98,6 @@ begin
   else
     abort USAGE
   end
-rescue Psych::Exception, SystemCallError => e
+rescue Writing::Error, Psych::Exception, SystemCallError => e
   abort e.message
 end

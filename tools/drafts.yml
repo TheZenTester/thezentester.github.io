@@ -1,6 +1,6 @@
-# Only used by tools/post preview. Do not cache drafts in a service worker.
+# Local preview only. Production loads neither the vault nor the converter.
+plugins_dir: [_plugins, tools/preview]
 show_drafts: true
-include: [_draft_media]
 destination: _site-drafts
 host: 127.0.0.1
 port: 4001

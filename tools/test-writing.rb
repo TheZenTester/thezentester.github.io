@@ -1,0 +1,97 @@
+# frozen_string_literal: true
+
+require 'fileutils'
+require 'minitest/autorun'
+require 'open3'
+require 'tmpdir'
+require_relative 'writing/draft'
+
+class WritingTest < Minitest::Test
+  def setup
+    @tmp = Dir.mktmpdir
+    FileUtils.cp_r(__dir__, @tmp)
+    FileUtils.cp(File.expand_path('../_config.yml', __dir__), @tmp)
+    @previous = Dir.pwd
+    Dir.chdir(@tmp)
+    Dir.mkdir('_posts')
+    run_post('new', 'Test: My Lab')
+    @folder = '_writing/Drafts/test-my-lab'
+    @note = "#{@folder}/test-my-lab.md"
+    @images = "#{@folder}/attachments"
+  end
+
+  def teardown
+    Dir.chdir(@previous)
+    FileUtils.remove_entry(@tmp)
+  end
+
+  def run_post(*args, success: true)
+    output, status = Open3.capture2e('./tools/post', *args)
+    assert_equal success, status.success?, output
+    output
+  end
+
+  def test_export_and_archive
+    file = "#{@images}/Pasted image 1.png"
+    assert system('convert', '-size', '80x32', 'xc:navy', '-set', 'comment', 'private-test', file)
+    bytes = File.binread(file)
+    assert_includes bytes, 'private-test'
+    File.write("#{@images}/unused.png", 'private-test')
+    File.write(@note, <<~NOTE)
+      ---
+      title: "Test: My Lab"
+      categories: [Guides]
+      topics: [Home Lab]
+      editor: private-test
+      ---
+      > [!example]- Expand
+      > > [!tip] My tip
+      > > ![Lab overview|300](attachments/Pasted%20image%201.png)
+
+      ![[Pasted image 1.png|400x160]]
+      ![External](https://example.org/demo.gif)
+      %% private-test %%
+      `![[inline.png]]`
+
+      ```markdown
+      > [!note] Literal
+      ![[code.png]]
+      ```
+    NOTE
+    original = File.read(@note)
+    preview = Writing::Draft.new('test-my-lab').convert('preview')
+    assert_includes run_post('promote', 'test-my-lab'), '1 unused'
+    article = File.read(Dir['_posts/*.md'].fetch(0))
+    assert_equal preview, article.sub(/^date: .*\n/, '')
+    assert_includes article, '<details class="zt-callout zt-example"'
+    assert_includes article, 'zt-callout zt-tip'
+    assert_includes article, 'width="400" height="160"'
+    assert_includes article, 'https://example.org/demo.gif'
+    assert_includes article, '> [!note] Literal'
+    refute_includes article, 'private-test'
+    assert_equal ['assets/img/posts/test-my-lab/01-lab-overview.webp'], Dir['assets/**/*'].select { |f| File.file?(f) }
+    public_image = Dir['assets/**/*.webp'].first
+    refute_includes File.binread(public_image), 'private-test'
+    assert_equal '80x32', Open3.capture2('identify', '-format', '%wx%h', public_image).first
+    archive = '_writing/Published/test-my-lab'
+    assert_equal original, File.read("#{archive}/test-my-lab.md")
+    assert_equal bytes, File.binread("#{archive}/attachments/Pasted image 1.png")
+    assert File.file?("#{archive}/attachments/unused.png")
+    refute Dir.exist?(@folder)
+    run_post('promote', 'test-my-lab', success: false)
+  end
+
+  def test_invalid_input_does_not_publish
+    run_post('new', 'Test My Lab', success: false)
+    run_post('promote', '../test-my-lab', success: false)
+    run_post('promote', 'test-my-lab', success: false)
+    File.symlink(File.expand_path('_config.yml'), "#{@images}/link.png")
+    header = File.read(@note)
+    ['missing.png', 'link.png', '../other.png', '%2e%2e%2fother.png'].each do |filename|
+      File.write(@note, header + "![test](#{filename})")
+      assert_includes run_post('promote', 'test-my-lab', success: false), 'Missing or unsafe'
+      assert File.file?(@note)
+      assert_empty Dir['_posts/*', 'assets/**/*', '_writing/Published/*']
+    end
+  end
+end

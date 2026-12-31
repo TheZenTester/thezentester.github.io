@@ -5,49 +5,38 @@ Use Ruby 3.3 and run `bundle install` from the repository root. With mise, set
 `ruby = "3.3"` under `[tools]` in your local `.mise.local.toml`.
 Check `ruby -v` before installing gems.
 
-## Write a post
+## Write in Obsidian
+
+Run `./tools/post init` once. In Obsidian, use **Manage vaults → Open folder as vault**
+and select the repository's `_writing/` directory. Open **Start here** for the
+[writing guide](tools/writing/guide.md). No community plugins or sync are required.
+The setup leaves existing settings and notes alone.
+
+- Local image conversion uses ImageMagick's `convert`
+  with WebP support. On Ubuntu the package is `imagemagick`.
+- The vault uses Live Preview, relative Markdown links and the attachment
+  folder `./attachments`. Paste screenshots directly into your draft.
+- The vault, preview cache and local preview output are Git-ignored.
+  Drafts and archived originals are local only. The production build reads
+  the exported files without Obsidian or ImageMagick.
+
+### From draft to publication
 
 ```bash
 ./tools/post new "Building My Home Lab"
-```
-
-Edit `_drafts/building-my-home-lab.md`. Keep the filename and `media_subpath`
-as generated. You can change the title without changing the URL.
-
-- Pick one category for the kind of post. Use `CTFs` for challenge walkthroughs,
-  `Guides` for tutorials and explainers, `Personal` for career stories, or
-  `Reviews` for courses, labs and exams.
-- Use [tags](https://thezentester.com/tags/) for subjects and series. For example,
-  `categories: [Guides]` and `tags: [Active Directory, Kerberos]`.
-  Use `Certifications` for exam experiences and reviews. Tag study tips with
-  the specific exam or course instead.
-- Put screenshots and GIFs in `_draft_media/building-my-home-lab/` and use
-  `![Network layout](network.png)` in the post. Use `image: cover.png` for a cover.
-- Leave the date out until promotion. Archives groups posts by publication year.
-
-### Preview locally
-
-```bash
+# Edit the note in Obsidian, then preview and revise.
 ./tools/post preview
-```
-
-Open [localhost on port 4001](http://127.0.0.1:4001/) to see all local drafts
-with live reload. Stop the server with Ctrl+C. Drafts, draft images and the
-preview output are ignored by Git and excluded from normal builds. Keep a
-separate backup of work in progress.
-
-### Prepare for publication
-
-```bash
+# Stop with Ctrl+C. When ready, prepare the dated post and images.
 ./tools/post promote building-my-home-lab
 ./tools/test.sh
 git status --short
 ```
 
-Promotion dates the post in Pacific time, moves it into `_posts/`, and moves
-the **entire** image folder into `assets/img/posts/building-my-home-lab/`.
-Remove unused or private images first. The post URL will be
-`/posts/building-my-home-lab/`. Review the files before committing.
+Preview at [127.0.0.1:4001](http://127.0.0.1:4001/). Preview and promotion
+share the converter under `tools/writing/`. Promotion sets the Pacific date,
+writes `_posts/YYYY-MM-DD-building-my-home-lab.md` and exports the referenced
+images into `assets/img/posts/building-my-home-lab/`. Check both before
+committing. The original note and images stay in `_writing/Published/`.
 
 Use Conventional Commits such as `feat(posts): publish home lab guide`.
 Pull requests run the build and internal link checks. A push to `main`
@@ -78,6 +67,8 @@ plain text, use `{: data-label="Output" }` without `data-commands`. Set
 `code_windows: false` in a post's front matter to keep Chirpy's original controls.
 
 ## Site maintenance
+
+- Run `ruby tools/test-writing.rb` to test export and validation on temporary drafts.
 
 - The [Archives](https://thezentester.com/archives/) timeline and expandable
   [Categories](https://thezentester.com/categories/) lists come from
