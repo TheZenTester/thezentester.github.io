@@ -1,0 +1,160 @@
+(() => {
+  const icons = {
+    python: 'fab fa-python', javascript: 'fab fa-js', html: 'fab fa-html5',
+    http: 'fas fa-globe', json: 'fas fa-code', text: 'fas fa-align-left'
+  };
+
+  // Rouge may color a token across multiple lines. Keep the token classes
+  // on each fragment so wrapped lines stay aligned with a single gutter.
+  function splitLines(pre) {
+    const rows = [document.createElement('span')];
+    for (const token of pre.childNodes) {
+      token.textContent.split('\n').forEach((part, index) => {
+        if (index) rows.push(document.createElement('span'));
+        if (!part) return;
+        const fragment = token.cloneNode(false);
+        fragment.textContent = part;
+        rows.at(-1).append(fragment);
+      });
+    }
+    if (!rows.at(-1).hasChildNodes()) rows.pop();
+    return rows;
+  }
+
+  function control(label, icon, action) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.title = label;
+    button.setAttribute('aria-label', label);
+    const glyph = document.createElement('i');
+    glyph.className = 'fas fa-' + icon;
+    glyph.setAttribute('aria-hidden', 'true');
+    button.append(glyph);
+    button.addEventListener('click', action);
+    return button;
+  }
+
+  function addControls(box, header, copy, wrapInitially) {
+    const body = box.querySelector('.highlight');
+    const controls = document.createElement('div');
+    controls.className = 'window-buttons';
+    const actions = document.createElement('div');
+    actions.className = 'window-actions';
+
+    function wrap(on) {
+      box.classList.toggle('wrapped', on);
+      wrapping.setAttribute('aria-pressed', String(on));
+    }
+
+    function fold(hidden) {
+      body.hidden = hidden;
+      minimize.setAttribute('aria-expanded', String(!hidden));
+      minimize.title = hidden ? 'Restore code' : 'Minimize code';
+      minimize.setAttribute('aria-label', minimize.title);
+      minimize.firstChild.className = hidden ? 'fas fa-plus' : 'fas fa-minus';
+    }
+
+    function reset() {
+      if (box.popover) box.hidePopover();
+      fold(false);
+      wrap(wrapInitially);
+      body.scrollTo(0, 0);
+    }
+
+    const close = control('Reset code view', 'xmark', reset);
+    const minimize = control('Minimize code', 'minus', () => {
+      if (box.popover) box.hidePopover();
+      fold(!body.hidden);
+    });
+    // A popover moves into the top layer. Reserve its space in the article
+    // so opening even a long script doesn't move the reader's scroll position.
+    const placeholder = document.createElement('div');
+    placeholder.setAttribute('aria-hidden', 'true');
+    const expand = control('Expand code', 'expand', () => {
+      fold(false);
+      if (box.popover) return box.hidePopover();
+      placeholder.style.height = box.offsetHeight + 'px';
+      placeholder.style.marginBlock = getComputedStyle(box).marginBlock;
+      box.before(placeholder);
+      box.popover = 'auto';
+      box.showPopover();
+    });
+    expand.hidden = !box.showPopover;
+    box.addEventListener('toggle', event => {
+      const open = event.newState === 'open';
+      if (!open) {
+        box.removeAttribute('popover');
+        placeholder.remove();
+      }
+      expand.setAttribute('aria-pressed', String(open));
+      expand.firstChild.className = open ? 'fas fa-compress' : 'fas fa-expand';
+      expand.title = open ? 'Restore size' : 'Expand code';
+      expand.setAttribute('aria-label', expand.title);
+    });
+    const wrapping = control('Wrap long lines', 'arrow-turn-down', () => {
+      fold(false);
+      wrap(!box.classList.contains('wrapped'));
+    });
+
+    // Keep Chirpy's clipboard as the only direct button child of the header.
+    controls.append(close, minimize, expand);
+    actions.append(wrapping);
+    header.prepend(controls);
+    header.insertBefore(actions, copy);
+    wrap(wrapInitially);
+    fold(false);
+  }
+
+  function enhance(header) {
+    const box = header.parentElement;
+    const pre = box.querySelector('.rouge-code pre');
+    const copy = header.querySelector('button');
+    const label = header.querySelector('[data-label-text]');
+    if (!pre || !copy || !label) return;
+
+    const language = [...box.classList].find(c => c.startsWith('language-'))?.slice(9);
+    const commands = new Set(box.dataset.commands?.split(',').map(Number));
+    const terminal = commands.size > 0;
+    const ps = ['powershell', 'ps1', 'pwsh'].includes(language);
+    const http = language === 'http';
+    const rows = splitLines(pre);
+    if (!rows.length || [...commands].some(n => !rows[n - 1])) return;
+
+    let title = box.dataset.label || label.dataset.labelText;
+    if (terminal) title = ps ? 'PowerShell' : 'Bash';
+    if (http) title = pre.textContent.startsWith('HTTP/') ? 'HTTP response' : 'HTTP request';
+    label.dataset.labelText = title;
+    label.title = title;
+    label.querySelector('i').className = (terminal ? 'fas fa-terminal' : icons[language] || 'fas fa-code') + ' fa-fw';
+
+    const source = pre.textContent;
+    const input = [];
+    rows.forEach((row, index) => {
+      row.className = 'code-line';
+      if (commands.has(index + 1)) {
+        row.classList.add('command');
+        row.dataset.prefix = ps ? 'PS>' : '$';
+        // Only marked commands get a prompt. Never strip output or shell variables.
+        const first = row.firstChild;
+        if (first?.nodeType === Node.TEXT_NODE) {
+          first.data = first.data.replace(/^(?:❯|\$|PS>) /, '');
+        }
+        input.push(row.textContent);
+      } else if (!terminal) {
+        row.dataset.prefix = String(index + 1);
+      }
+    });
+    // ClipboardJS prefers explicit text over the table. Prompts, line numbers
+    // and soft wraps remain purely visual. Preserve the full original for files.
+    copy.dataset.clipboardText = terminal ? input.join('\n') : source;
+    copy.title = terminal ? 'Copy ' + (input.length === 1 ? 'command' : 'commands') :
+      http ? 'Copy ' + title : 'Copy code';
+    copy.setAttribute('aria-label', copy.title);
+    pre.replaceChildren(...rows);
+    box.classList.add('code-window', terminal ? 'terminal' : 'numbered');
+    box.style.setProperty('--gutter', (String(rows.length).length + 2) + 'ch');
+    addControls(box, header, copy, terminal || http || ['text', 'json'].includes(language));
+  }
+
+  document.querySelectorAll('article .code-header').forEach(enhance);
+})();

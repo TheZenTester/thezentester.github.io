@@ -8,3 +8,7 @@
     localStorage.setItem('zt-theme-initialized', '1');
   }
 </script>
+{% if page.code_windows %}
+  <link rel="stylesheet" href="{{ '/assets/css/code-windows.css' | relative_url }}">
+  <script defer src="{{ '/assets/js/code-windows.js' | relative_url }}"></script>
+{% endif %}
