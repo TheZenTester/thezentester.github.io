@@ -21,6 +21,13 @@ inside. Change the title in Properties whenever you like.
 | description | My first weekend with Proxmox | Optional summary |
 | image | cover.png | Optional filename from this note's attachments folder |
 
+Start typing in either list to see suggestions. Try `Gu` for Guides or
+`Ker` for Kerberos. If nothing appears, click the property icon and check
+that its type is **List**. Open **Categories and topics** at the vault root
+for the full list. This reference refreshes from the site's posts whenever
+you run `init`, `new`, `preview` or `promote`. It stays out of the blog.
+Add new subjects directly in your draft.
+
 The author and publication date are automatic. Reserve the Certifications
 topic for exam experiences and reviews. Course tips can use the specific
 course or exam name.
@@ -28,9 +35,15 @@ course or exam name.
 ## 2. Write and paste
 
 Paste a screenshot with Ctrl+V. Obsidian saves it in the note's
-`attachments/` subfolder. For a descriptive filename on the site, add alt
-text between the square brackets. To set a display width, add a pipe and
-the width in pixels. The original resolution is preserved.
+`attachments/` subfolder. In Live Preview, select the image once and press
+**Enter** to reveal its Markdown. If needed, use **Ctrl+P → Toggle source
+mode** and run it again to return to Live Preview.
+
+Describe the image between the square brackets. Leave the path in
+parentheses alone. This description becomes the alt text for readers and
+supplies the exported filename. You can leave the local filename as is.
+To set a display width, add a pipe and the width in pixels. The original
+resolution is preserved.
 
 ```markdown
 ![Network layout](attachments/Pasted%20image%20123.png)
@@ -41,7 +54,7 @@ the width in pixels. The original resolution is preserved.
 
 The converter exports the cover first, then local images in order of first
 use. Repeated references share one file. With a cover and the example above,
-the screenshot becomes `02-network-layout.webp`. Without a caption, the
+the screenshot becomes `02-network-layout.webp`. Without alt text, the
 post slug supplies the name. Local PNG, JPEG and static WebP images become
 lossless WebP. Local GIFs keep their animation. External images stay external.
 

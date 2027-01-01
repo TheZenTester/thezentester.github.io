@@ -10,12 +10,15 @@ Check `ruby -v` before installing gems.
 Run `./tools/post init` once. In Obsidian, use **Manage vaults → Open folder as vault**
 and select the repository's `_writing/` directory. Open **Start here** for the
 [writing guide](tools/writing/guide.md). No community plugins or sync are required.
-The setup leaves existing settings and notes alone.
+The setup preserves your settings and drafts. A generated **Categories and topics**
+note at the vault root supplies suggestions for both list properties. It refreshes
+from `_posts/` on setup, draft creation, preview startup and promotion.
 
 - Local image conversion uses ImageMagick's `convert`
   with WebP support. On Ubuntu the package is `imagemagick`.
 - The vault uses Live Preview, relative Markdown links and the attachment
-  folder `./attachments`. Paste screenshots directly into your draft.
+  folder `./attachments`. Paste screenshots directly into your draft. Select
+  an image and press **Enter** to edit the alt text used for its export name.
 - The vault, preview cache and local preview output are Git-ignored.
   Drafts and archived originals are local only. The production build reads
   the exported files without Obsidian or ImageMagick.

@@ -31,6 +31,29 @@ class WritingTest < Minitest::Test
     output
   end
 
+  def test_suggestions_come_from_post_properties_only
+    original = File.read(@note)
+    File.write('_posts/2025-01-01-guide.md', <<~POST)
+      ---
+      date: 2025-01-01 12:00:00 -0800
+      categories: [Guides]
+      tags: [OSCP, Active Directory]
+      ---
+      tags: [Ignore this]
+    POST
+    File.write('_posts/2025-01-02-review.md', "---\ncategories: [Reviews]\ntags: [OSCP]\n---\n")
+    run_post('init')
+    reference = '_writing/Categories and topics.md'
+    fields = YAML.safe_load_file(reference)
+    assert_equal %w[Guides Reviews], fields['categories']
+    assert_equal ['Active Directory', 'OSCP'], fields['topics']
+    assert_equal original, File.read(@note)
+    assert_equal [@note], Dir['_writing/Drafts/**/*.md']
+    File.write(reference, 'My own note')
+    assert_includes run_post('init'), 'Keeping existing'
+    assert_equal 'My own note', File.read(reference)
+  end
+
   def test_export_and_archive
     file = "#{@images}/Pasted image 1.png"
     assert system('convert', '-size', '80x32', 'xc:navy', '-set', 'comment', 'private-test', file)
@@ -61,6 +84,7 @@ class WritingTest < Minitest::Test
     original = File.read(@note)
     preview = Writing::Draft.new('test-my-lab').convert('preview')
     assert_includes run_post('promote', 'test-my-lab'), '1 unused'
+    assert_equal ['Home Lab'], YAML.safe_load_file('_writing/Categories and topics.md')['topics']
     article = File.read(Dir['_posts/*.md'].fetch(0))
     assert_equal preview, article.sub(/^date: .*\n/, '')
     assert_includes article, '<details class="zt-callout zt-example"'
