@@ -5,6 +5,7 @@ require 'json'
 require 'tmpdir'
 require_relative 'writing/draft'
 require_relative 'writing/vocabulary'
+require_relative 'writing/check'
 
 Dir.chdir(File.expand_path('..', __dir__))
 
@@ -12,6 +13,7 @@ USAGE = <<~TEXT
   ./tools/post init                Set up the local Obsidian vault
   ./tools/post new "Post title"    Create a note and attachments folder
   ./tools/post preview             Preview drafts on http://127.0.0.1:4001
+  ./tools/post check [slug]        Check one draft or all drafts locally
   ./tools/post promote <slug>      Prepare one post and archive its originals
 TEXT
 
@@ -113,6 +115,11 @@ begin
          '--config', '_config.yml,tools/drafts.yml', '--livereload', '--livereload-port', '35730')
   in ['preview', *]
     abort 'Run ./tools/post preview without a path. It previews all notes under _writing/Drafts/.'
+  in ['check'] | ['check', _]
+    slugs = ARGV[1] ? [ARGV[1]] : Dir.glob('_writing/Drafts/*/').map { |dir| File.basename(dir) }
+    abort 'No drafts found. Start one with ./tools/post new "Post title".' if slugs.empty?
+    results = slugs.map { |slug| Writing::Check.new.run(slug) }
+    exit results.all?
   in ['promote', slug]
     promote(slug)
   in ['--help'] | ['-h']

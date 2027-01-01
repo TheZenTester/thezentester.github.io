@@ -25,7 +25,7 @@ module Writing
       raise Error, "Unexpected symlink: #{folder}" if File.symlink?(folder)
     end
 
-    def convert(root, date: nil)
+    def convert(root, date: nil, check: nil)
       notes = Dir.glob("#{folder}/*.md")
       raise Error, "Expected one Markdown note in #{folder}" unless notes.one? && !File.symlink?(notes.first)
 
@@ -43,8 +43,9 @@ module Writing
       fields['date'] = date.strftime('%F %T %z') if date
       fields['description'] = data['description'] unless data['description'].to_s.strip.empty?
       cover = data['image'].to_s.strip
+      check&.properties(fields, cover)
       fields['image'] = images.export(cover, 'cover') unless cover.empty?
-      body = Markdown.new(images).convert(parts[2])
+      body = Markdown.new(images, check: check, offset: parts[1].count("\n") + 2).convert(parts[2])
       raise Error, 'Add some content before promotion.' if date && body.strip.empty?
       @files = images.files
       images.report_unused if date

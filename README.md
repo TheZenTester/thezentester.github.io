@@ -35,6 +35,8 @@ from `_posts/` on setup, draft creation, preview startup and promotion.
 ./tools/post new "Building My Home Lab"
 # Edit the note in Obsidian, then preview and revise.
 ./tools/post preview
+# In another terminal, review one draft or omit the slug to check all.
+./tools/post check building-my-home-lab
 # Stop with Ctrl+C. When ready, prepare the dated post and images.
 ./tools/post promote building-my-home-lab
 ./tools/test.sh
@@ -53,6 +55,10 @@ Pull requests run the build and internal link checks. A push to `main`
 deploys through GitHub Pages. The preview and promotion commands never push.
 
 ## Code windows
+
+See the [writing guide](tools/writing/guide.md#code-blocks-at-a-glance)
+for examples to copy. The outer `~~~~markdown` lines display the Markdown
+itself. Omit them when writing a working code block.
 
 Fenced blocks get window controls and line wrapping automatically. Use a language
 such as `python`, `javascript` or `http` for highlighting. HTTP requests and

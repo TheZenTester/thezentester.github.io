@@ -19,8 +19,10 @@ module Writing
       | !\[(?<alt>[^\]\n]*)\]\((?<src><[^>]+>|(?:[^()\n]|\([^()\n]*\))+)\)
     }x
 
-    def initialize(images)
+    def initialize(images, check: nil, offset: 0)
       @images = images
+      @check = check
+      @line = offset
     end
 
     def convert(text)
@@ -33,16 +35,18 @@ module Writing
 
     def blocks(lines)
       out = +''
-      fence = nil
       until lines.empty?
         line = lines.shift
-        if fence
-          fence = nil if line.match?(fence)
-          out << line
-        elsif !@comment && (start = line.match(/^ {0,3}(`{3,}|~{3,})/))
+        @line += 1
+        if !@comment && (start = line.match(/^ {0,3}(`{3,}|~{3,})/))
           marker = start[1]
           fence = /^ {0,3}#{marker[0]}{#{marker.size},}\s*$/
-          out << line
+          code = []
+          code << lines.shift until lines.empty? || lines.first.match?(fence)
+          closing = lines.shift
+          @check&.code(@line, start.post_match.strip, code, closing, lines)
+          @line += code.length + (closing ? 1 : 0)
+          out << line << code.join << closing.to_s
         elsif !@comment && (header = line.match(CALLOUT))
           body = []
           while lines.first&.match?(/^ {0,3}>/)
@@ -52,7 +56,9 @@ module Writing
         elsif line.start_with?('    ', "\t") && !@comment
           out << line
         else
-          out << inline(line)
+          rendered = inline(line)
+          @check&.prose(@line, rendered)
+          out << rendered
         end
       end
       out
@@ -102,6 +108,7 @@ module Writing
       # Obsidian accepts both ![[name|600]] and ![Description|600](...).
       size = alt.match(/(?:\A|\|)(\d+)(?:x(\d+))?\z/)
       alt = alt[0...size.begin(0)] if size
+      @check&.image(@line, src, alt)
       file = @images.export(src, alt)
       image = "![#{alt}](#{file})"
       return image unless size

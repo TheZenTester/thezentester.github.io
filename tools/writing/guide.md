@@ -38,6 +38,10 @@ course or exam name.
 
 ## 2. Write and paste
 
+The post title supplies the H1. Start sections with `##` and subsections
+with `###` so they appear in the contents list. Leave a blank line between
+paragraphs. Two spaces at the end of a line create a break within a paragraph.
+
 Paste a screenshot with Ctrl+V. Obsidian saves it in the note's
 `attachments/` subfolder. In Live Preview, select the image once and press
 **Enter** to reveal its Markdown. If needed, use **Ctrl+P → Toggle source
@@ -61,6 +65,17 @@ use. Repeated references share one file. With a cover and the example above,
 the screenshot becomes `02-network-layout.webp`. Without alt text, the
 post slug supplies the name. Local PNG, JPEG and static WebP images become
 lossless WebP. Local GIFs keep their animation. External images stay external.
+
+### GIFs
+
+Use `![What happens in the animation](attachments/demo.gif)` for a file you
+already have. For a hosted GIF, use **Copy image address** on the animation
+and paste the direct URL inside the parentheses. Open it in a new tab first.
+You should see just the image. Tenor share links can end in `.gif` and still
+open a webpage. A bare URL in the article won't embed the animation.
+
+To limit display width, use `![Demo|300](attachments/demo.gif)`. The browser
+still downloads the full file, so pick a smaller source for a faster load.
 
 Use standard Markdown links for articles and other websites. Links to notes
 in other vaults, embedded notes, and plugin output such as Dataview queries
@@ -92,10 +107,30 @@ Try the example here.
 Use `+` for an initially expanded, collapsible box. Leave the sign off for
 a static callout. Keep a blank line between separate callouts.
 
-### Terminals
+### Code blocks at a glance
 
-Mark the command lines after a fenced block so the copy button skips output.
-Count from 1, including blank lines.
+**Writing a normal article?** Start with three backticks and a language.
+End with three backticks on their own line. Put any setting on the very
+next line, with no blank line in between.
+
+**Showing someone how to write Markdown?** Use an outer `~~~~markdown`
+and a closing `~~~~` only when you want readers to see the inner backticks
+and settings as literal text. In Live Preview use the copy button on the
+examples below. In Source mode skip the outer tilde lines.
+
+| What readers should see | Language | Line immediately after the block |
+| --- | --- | --- |
+| Shell commands and output | `bash` or `powershell` | `{: data-commands="1,3" }` |
+| A named script | `python`, `bash` or another language | `{: file="example.py" }` |
+| An HTTP request or response | `http` | None |
+| Plain output with a custom title | `text` | `{: data-label="Output" }` |
+| Source code with line numbers | `python`, `json`, `html`, etc. | None |
+
+#### Copy commands only
+
+Count from 1 inside the block, including blank lines. Leave out prompts.
+The site adds the prompts and copies the marked lines together, separated
+by newlines. Use one block per command for separate copy buttons.
 
 ~~~~markdown
 ```bash
@@ -107,10 +142,34 @@ date +%Y
 {: data-commands="1,3" }
 ~~~~
 
-For a script, use a language such as `python` and optionally add
-`{: file="example.py" }` immediately after the closing fence.
+#### Copy the full script
+
+~~~~markdown
+```python
+def greet(name):
+    print(f"Hello, {name}!")
+
+greet("ZenTester")
+```
+{: file="greet.py" }
+~~~~
+
+The filename just labels the code window. With no `data-commands` setting,
+Copy includes the whole block. Check the site preview for the final controls.
 
 ## 3. Preview and revise
+
+`./tools/post check` checks all drafts. Use the folder name to check just one.
+Run it while preview is open or before promotion.
+
+```bash
+./tools/post check building-my-home-lab
+```
+
+The numbers refer to lines in the note, including Properties. Errors flag
+export problems, common GIF share links or broken code settings. Reminders
+are judgment calls. The check runs locally, leaves your files alone and
+doesn't fetch external links. Confirm animations and layout in your browser.
 
 ```bash
 ./tools/post preview

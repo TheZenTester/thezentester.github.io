@@ -152,6 +152,66 @@ class WritingTest < Minitest::Test
     run_post('promote', 'test-my-lab', success: false)
   end
 
+  def test_check_is_local_and_leaves_drafts_alone
+    source = <<~NOTE
+      ---
+      title: My test
+      ---
+      %% ![Hidden](missing.png) %%
+      > [!tip] Demo
+      > ![](https://tenor.com/example.gif)
+      ~~~~markdown
+      ```python
+      ![Literal](missing.png)
+      ```
+      {: file="hello.py" }
+      ~~~~
+      ```bash
+      pwd
+      /test
+      ```
+      {: data-commands="1,3" }
+      <script src="https://example.org/embed.js"></script>
+    NOTE
+    File.write(@note, source)
+    output = run_post('check', success: false)
+    assert_includes output, '6 • Error: GIF share page'
+    assert_includes output, '6 • Empty image description'
+    assert_includes output, '7 • The outer Markdown fence'
+    assert_includes output, '13 • Error: data-commands'
+    assert_includes output, 'External script'
+    assert_includes output, 'Pick one category'
+    assert_includes output, 'Add topics'
+    assert_equal source, File.read(@note)
+    assert_empty Dir['_posts/*', 'assets/**/*', '_writing/Published/*', '.jekyll-cache/*']
+
+    File.write(@note, source.sub('tenor.com', 'media.tenor.com').sub('1,3', '1'))
+    assert_includes run_post('check', 'test-my-lab'), '0 error(s)'
+    run_post('new', 'Another')
+    assert_includes run_post('check', success: false), 'Add some content'
+    assert_includes run_post('check', 'test-my-lab'), '0 error(s)'
+  end
+
+  def test_check_reports_bad_fences_and_missing_files
+    header = File.read(@note)
+    File.write(@note, header + "```bash\npwd\n")
+    assert_includes run_post('check', success: false), 'Unclosed code fence'
+    File.write(@note, File.read(@note) + "```\n\n{: data-commands=\"1\" }\n")
+    assert_includes run_post('check', success: false), 'no blank line'
+    File.write(@note, header + '![Missing](attachments/missing.gif)')
+    assert_includes run_post('check', success: false), 'Missing or unsafe attachment'
+  end
+
+  def test_animated_gif_survives_export
+    file = "#{@images}/demo.gif"
+    assert system('convert', '-size', '12x8', '-delay', '15', 'xc:navy', 'xc:lime', '-loop', '0', file)
+    File.write(@note, File.read(@note) + '![Two colors|200](attachments/demo.gif)')
+    article = Writing::Draft.new('test-my-lab').convert('preview')
+    assert_includes article, '![Two colors](01-two-colors.gif){: width="200" }'
+    gif = Dir['preview/**/*.gif'].fetch(0)
+    assert_equal '15 15 ', Open3.capture2('identify', '-format', '%T ', gif).first
+  end
+
   def test_invalid_input_does_not_publish
     run_post('new', 'Test My Lab', success: false)
     run_post('promote', '../test-my-lab', success: false)
