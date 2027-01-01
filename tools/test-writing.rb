@@ -32,6 +32,35 @@ class WritingTest < Minitest::Test
     output
   end
 
+  def test_preview_uses_project_ruby_without_shell_activation
+    # Simulate a shell with Ruby on PATH but neither mise nor bundle.
+    FileUtils.mkdir_p(%w[bin .local/bin])
+    File.symlink(RbConfig.ruby, 'bin/ruby')
+    File.symlink('/bin/bash', 'bin/bash')
+    File.write('.mise.local.toml', "[tools]\nruby = \"3.3\"\n")
+    File.write('.local/bin/mise', "#!/bin/bash\necho \"$JEKYLL_ENV $*\"\n")
+    File.chmod(0o755, '.local/bin/mise')
+    env = { 'HOME' => @tmp, 'PATH' => "#{@tmp}/bin" }
+    output, status = Open3.capture2e(env, './tools/post', 'preview')
+    assert status.success?, output
+    assert_includes output, 'development exec -- bundle exec jekyll serve --config _config.yml,tools/drafts.yml'
+    assert_includes run_post('preview', @note, success: false), 'without a path'
+  end
+
+  def test_bundler_without_mise
+    Dir.mkdir('bin')
+    File.symlink('/bin/bash', 'bin/bash')
+    env = { 'PATH' => "#{@tmp}/bin" }
+    output, status = Open3.capture2e(env, './tools/bundler', '--version')
+    assert_equal 127, status.exitstatus
+    assert_includes output, 'Bundler (bundle) is missing'
+    File.write('bin/bundle', "#!/bin/bash\necho \"$*\"\n")
+    File.chmod(0o755, 'bin/bundle')
+    output, status = Open3.capture2e(env, './tools/bundler', 'exec', 'htmlproofer')
+    assert status.success?, output
+    assert_equal "exec htmlproofer\n", output
+  end
+
   def test_suggestions_come_from_post_properties_only
     original = File.read(@note)
     File.write('_posts/2025-01-01-guide.md', <<~POST)

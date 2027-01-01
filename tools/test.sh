@@ -57,11 +57,11 @@ main() {
   read_baseurl
 
   # build
-  JEKYLL_ENV=production bundle exec jekyll b \
+  JEKYLL_ENV=production ./tools/bundler exec jekyll b \
     -d "$SITE_DIR$_baseurl" -c "$_config"
 
   # test
-  bundle exec htmlproofer "$SITE_DIR" \
+  ./tools/bundler exec htmlproofer "$SITE_DIR" \
     --disable-external \
     --ignore-urls "/^http:\/\/127.0.0.1/,/^http:\/\/0.0.0.0/,/^http:\/\/localhost/"
 }

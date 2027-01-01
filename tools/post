@@ -109,8 +109,10 @@ begin
     new_draft(title)
   in ['preview']
     setup_vault
-    exec({'JEKYLL_ENV' => 'development'}, 'bundle', 'exec', 'jekyll', 'serve',
+    exec({'JEKYLL_ENV' => 'development'}, './tools/bundler', 'exec', 'jekyll', 'serve',
          '--config', '_config.yml,tools/drafts.yml', '--livereload', '--livereload-port', '35730')
+  in ['preview', *]
+    abort 'Run ./tools/post preview without a path. It previews all notes under _writing/Drafts/.'
   in ['promote', slug]
     promote(slug)
   in ['--help'] | ['-h']

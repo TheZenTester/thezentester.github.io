@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Use the project's Ruby even in shells opened before mise was activated.
+set -eu
+
+if [[ -f .mise.local.toml || -f mise.toml || -f .mise.toml ]]; then
+  if command -v mise >/dev/null; then
+    exec mise exec -- bundle "$@"
+  elif [[ -x "$HOME/.local/bin/mise" ]]; then
+    exec "$HOME/.local/bin/mise" exec -- bundle "$@"
+  fi
+fi
+
+if ! command -v bundle >/dev/null; then
+  echo "Bundler (bundle) is missing. Activate the project's Ruby 3.3 or install Bundler, then run ./tools/bundler install." >&2
+  exit 127
+fi
+exec bundle "$@"

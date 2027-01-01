@@ -1,9 +1,10 @@
 # The Zen Tester
 
 [thezentester.com](https://thezentester.com) runs Jekyll with the Chirpy theme.
-Use Ruby 3.3 and run `bundle install` from the repository root. With mise, set
+Use Ruby 3.3 and run `./tools/bundler install` from the repository root. With mise, set
 `ruby = "3.3"` under `[tools]` in your local `.mise.local.toml`.
-Check `ruby -v` before installing gems.
+The local preview and test scripts use the project's mise environment even
+when your shell hasn't activated it. Without mise they use `bundle` on PATH.
 
 ## Write in Obsidian
 
@@ -40,7 +41,8 @@ from `_posts/` on setup, draft creation, preview startup and promotion.
 git status --short
 ```
 
-Preview at [127.0.0.1:4001](http://127.0.0.1:4001/). Preview and promotion
+Run `./tools/post preview` without a path. It serves all drafts at
+[127.0.0.1:4001](http://127.0.0.1:4001/). Preview and promotion
 share the converter under `tools/writing/`. Promotion sets the Pacific date,
 writes `_posts/YYYY-MM-DD-building-my-home-lab.md` and exports the referenced
 images into `assets/img/posts/building-my-home-lab/`. Check both before
