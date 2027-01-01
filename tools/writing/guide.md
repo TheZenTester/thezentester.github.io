@@ -68,14 +68,29 @@ lossless WebP. Local GIFs keep their animation. External images stay external.
 
 ### GIFs
 
-Use `![What happens in the animation](attachments/demo.gif)` for a file you
-already have. For a hosted GIF, use **Copy image address** on the animation
-and paste the direct URL inside the parentheses. Open it in a new tab first.
-You should see just the image. Tenor share links can end in `.gif` and still
-open a webpage. A bare URL in the article won't embed the animation.
+#### Full-width GIF from Tenor
 
-To limit display width, use `![Demo|300](attachments/demo.gif)`. The browser
-still downloads the full file, so pick a smaller source for a faster load.
+1. On Tenor, select **SD GIF** or **HD GIF** and let the animation load.
+2. Right-click the moving image itself and choose **Copy Image Link** or
+   **Copy image address**. Skip Tenor's Share and Embed buttons.
+3. Look for a media address such as `media.tenor.com` or `media1.tenor.com`.
+   A short link like `tenor.com/bAyDn.gif` opens a webpage even though it
+   ends in `.gif`.
+4. Copy the example below. Replace the URL in parentheses and describe the
+   animation inside the brackets. Keep `|900` for the full article width.
+
+```markdown
+![A nod of approval|900](https://media1.tenor.com/m/J5A9wZzn3ZYAAAAd/robert-redford-jeremiah-johnson.gif)
+```
+
+Check that the GIF moves in the [site preview](http://127.0.0.1:4001/).
+This approach needs no embed script. For a smaller reaction, use `|300`
+or omit the width to keep the image's natural size. Chirpy scales it down
+on narrow screens. Changing the display width leaves the download size
+unchanged, so try the other GIF option if the file is too heavy or looks soft.
+
+For a local animation, put the file in the draft's `attachments/` folder
+and use `![Demo|900](attachments/demo.gif)`.
 
 Use standard Markdown links for articles and other websites. Links to notes
 in other vaults, embedded notes, and plugin output such as Dataview queries
@@ -142,6 +157,19 @@ date +%Y
 {: data-commands="1,3" }
 ~~~~
 
+Here, Copy gives you `pwd` and `date +%Y` on separate lines. For a single
+PowerShell command followed by output, mark only line 1.
+
+~~~~markdown
+```powershell
+Get-Location
+Path
+----
+C:\Users\ZenTester
+```
+{: data-commands="1" }
+~~~~
+
 #### Copy the full script
 
 ~~~~markdown
@@ -156,6 +184,32 @@ greet("ZenTester")
 
 The filename just labels the code window. With no `data-commands` setting,
 Copy includes the whole block. Check the site preview for the final controls.
+
+#### HTTP and plain output
+
+Use separate `http` blocks for the request and response. The site recognizes
+a response by its opening `HTTP/` and labels the window automatically.
+
+~~~~markdown
+```http
+GET /about/ HTTP/1.1
+Host: thezentester.com
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: text/html
+```
+~~~~
+
+To give plain output a custom title, use `data-label`.
+
+~~~~markdown
+```text
+Build complete.
+```
+{: data-label="Build output" }
+~~~~
 
 ## 3. Preview and revise
 
