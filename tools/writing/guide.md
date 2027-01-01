@@ -3,6 +3,10 @@
 Run commands from the website repository in your terminal. Keep this vault local.
 Only notes inside individual folders under `Drafts/` are previewed.
 
+The **zt-03a** palette follows **Settings → Appearance → Base color scheme**.
+Choose Dark, Light or Adapt to system. To return to Obsidian's own colors,
+turn off **zt-03a** under **Appearance → CSS snippets**.
+
 ## 1. Start a draft
 
 ```bash

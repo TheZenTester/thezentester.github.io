@@ -1,0 +1,123 @@
+/* The Zen Tester • 03a | Obsidian 1.16
+   See assets/css/jekyll-theme-chirpy.scss and assets/css/code-windows.scss. */
+body.theme-dark {
+  --color-base-00: #081223;
+  --color-base-05: #0b1529;
+  --color-base-10: #10203a;
+  --color-base-20: #0d192e;
+  --color-base-25: #152b47;
+  --color-base-30: #213853;
+  --color-base-35: #344c68;
+  --color-base-40: #455f7c;
+  --color-base-50: #8198b9;
+  --color-base-60: #93a8c4;
+  --color-base-70: #a4b5cc;
+  --color-base-100: #cedaea;
+  --background-modifier-hover: #143148;
+  --zt-heading: #edf4ff;
+  --zt-active: #c9fb19;
+  --zt-link: #47e4fa;
+  --zt-purple: #f397ff;
+  --zt-tip: var(--zt-active);
+  --zt-warning: #ffca77;
+  --zt-danger: #ff91a1;
+  --accent-h: 187;
+  --accent-s: 95%;
+  --accent-l: 63%;
+  --text-on-accent: #081223;
+  --text-on-accent-inverted: white;
+  --text-selection: #47e4fa40;
+  --h2-color: var(--zt-active);
+  --code-background: #050d1b;
+  --code-inline-background: #79b4fe16;
+  --zt-inline: #8aebff;
+  --code-normal: #dbe7f8;
+  --code-comment: #94a9c5;
+  --code-string: #9be5b5;
+  --code-keyword: var(--zt-purple);
+  --code-property: #64deff;
+  --code-value: #ffcb85;
+}
+
+body.theme-light {
+  --color-base-00: #fff;
+  --color-base-10: #fbfcfd;
+  --color-base-20: #f6f8fa;
+  --color-base-25: #e9eff7;
+  --color-base-30: #dde5ee;
+  --color-base-35: #cbd8e6;
+  --color-base-50: #65758b;
+  --color-base-70: #545e6b;
+  --color-base-100: #34343c;
+  --background-modifier-hover: #e2eaf4;
+  --zt-heading: #2a2a2a;
+  --zt-active: #00667a;
+  --zt-link: #0056b2;
+  --zt-purple: #8039a8;
+  --zt-tip: #317014;
+  --zt-warning: #925000;
+  --zt-danger: #af2438;
+  --accent-h: 211;
+  --accent-s: 100%;
+  --accent-l: 35%;
+  --h2-color: var(--zt-heading);
+  --code-background: #f6f8fa;
+  --code-inline-background: rgb(25 25 28 / 5%);
+  --zt-inline: #3f596f;
+  --code-normal: #122340;
+  --code-comment: #59667a;
+  --code-string: #066953;
+  --code-keyword: #843994;
+  --code-property: #005fa8;
+  --code-value: #904700;
+}
+
+body:is(.theme-dark, .theme-light) {
+  --text-accent: var(--zt-link);
+  --text-accent-hover: var(--zt-active);
+  --nav-item-color-active: var(--zt-active);
+  --nav-item-background-active: var(--color-base-25);
+  --tab-text-color-focused-active-current: var(--zt-active);
+  --pill-color: var(--zt-link);
+  --pill-background: var(--color-base-10);
+  --tag-color-hover: var(--zt-purple);
+  --inline-title-color: var(--zt-heading);
+  --h1-color: var(--zt-heading);
+  --h3-color: var(--zt-heading);
+  --h4-color: var(--zt-heading);
+  --h5-color: var(--zt-heading);
+  --h6-color: var(--zt-heading);
+  --blockquote-border-color: var(--zt-purple);
+  --table-row-alt-background: var(--color-base-10);
+  --code-function: var(--code-property);
+  --code-operator: var(--code-normal);
+  --code-important: var(--code-value);
+  --code-tag: var(--code-keyword);
+
+  /* Keep Obsidian's callout types in sync with the published groups. */
+  --callout-default: var(--zt-link);
+  --callout-info: var(--zt-link);
+  --callout-summary: var(--zt-link);
+  --callout-todo: var(--zt-link);
+  --callout-tip: var(--zt-tip);
+  --callout-important: var(--zt-tip);
+  --callout-success: var(--zt-tip);
+  --callout-warning: var(--zt-warning);
+  --callout-question: var(--zt-warning);
+  --callout-error: var(--zt-danger);
+  --callout-fail: var(--zt-danger);
+  --callout-bug: var(--zt-danger);
+  --callout-example: var(--zt-purple);
+  --callout-quote: var(--zt-purple);
+  --callout-blend-mode: normal;
+}
+
+.markdown-rendered :not(pre) > code,
+.cm-s-obsidian span.cm-inline-code:not(.cm-hmd-indented-code) {
+  color: var(--zt-inline);
+}
+
+.callout {
+  border-inline-start: .22rem solid var(--callout-color);
+  background-color: color-mix(in srgb, var(--callout-color) 7%, var(--background-primary));
+}

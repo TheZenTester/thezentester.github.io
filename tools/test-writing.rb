@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'fileutils'
+require 'json'
 require 'minitest/autorun'
 require 'open3'
 require 'tmpdir'
@@ -52,6 +53,23 @@ class WritingTest < Minitest::Test
     File.write(reference, 'My own note')
     assert_includes run_post('init'), 'Keeping existing'
     assert_equal 'My own note', File.read(reference)
+  end
+
+  def test_palette_is_local_and_preserves_appearance_choices
+    appearance = '_writing/.obsidian/appearance.json'
+    css = '_writing/.obsidian/snippets/zt-03a.css'
+    File.write(appearance, '{"theme":"moonstone","showRibbon":false,"enabledCssSnippets":["existing"]}')
+    run_post('init')
+    config = JSON.parse(File.read(appearance))
+    assert_equal 'moonstone', config['theme']
+    refute config['showRibbon']
+    assert_equal %w[existing zt-03a], config['enabledCssSnippets']
+    assert_equal File.read('tools/writing/zt-03a.css'), File.read(css)
+
+    config['enabledCssSnippets'].delete('zt-03a')
+    File.write(appearance, JSON.generate(config))
+    run_post('init')
+    assert_equal config, JSON.parse(File.read(appearance))
   end
 
   def test_export_and_archive

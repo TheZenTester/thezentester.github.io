@@ -10,7 +10,12 @@ Check `ruby -v` before installing gems.
 Run `./tools/post init` once. In Obsidian, use **Manage vaults → Open folder as vault**
 and select the repository's `_writing/` directory. Open **Start here** for the
 [writing guide](tools/writing/guide.md). No community plugins or sync are required.
-The setup preserves your settings and drafts. A generated **Categories and topics**
+Setup installs the vault's **zt-03a** CSS snippet once. Switch between light
+and dark under **Settings → Appearance → Base color scheme**. To turn the
+palette off, disable **zt-03a** under **CSS snippets**. Running setup again
+preserves that choice and any edits to the local CSS.
+
+A generated **Categories and topics**
 note at the vault root supplies suggestions for both list properties. It refreshes
 from `_posts/` on setup, draft creation, preview startup and promotion.
 

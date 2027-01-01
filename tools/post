@@ -15,6 +15,22 @@ USAGE = <<~TEXT
   ./tools/post promote <slug>      Prepare one post and archive its originals
 TEXT
 
+def install_palette
+  name = 'zt-03a'
+  dest = "_writing/.obsidian/snippets/#{name}.css"
+  return if File.exist?(dest) # Preserve local edits and the user's snippet toggle.
+
+  settings = '_writing/.obsidian/appearance.json'
+  config = File.exist?(settings) ? JSON.parse(File.read(settings)) : {}
+  config['theme'] ||= 'obsidian' # Start a fresh vault in dark mode.
+  config['enabledCssSnippets'] = Array(config['enabledCssSnippets']) | [name]
+  FileUtils.mkdir_p(File.dirname(dest))
+  FileUtils.cp("tools/writing/#{name}.css", dest)
+  File.write(settings, JSON.pretty_generate(config) + "\n")
+rescue JSON::ParserError => e
+  warn "Couldn't read #{settings}, skipped the palette: #{e.message}"
+end
+
 def setup_vault
   FileUtils.mkdir_p(%w[_writing/.obsidian _writing/Drafts _writing/Published])
   guide = '_writing/Start here.md'
@@ -86,6 +102,7 @@ begin
   case ARGV
   in ['init']
     setup_vault
+    install_palette
     puts "Open folder as vault in Obsidian: #{File.expand_path('_writing')}"
   in ['new', title]
     setup_vault
