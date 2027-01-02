@@ -135,16 +135,24 @@
   }
 }
 
-// Reading progress is local to the current post and follows the article width.
+// Keep the track visible across the content area as the reader scrolls.
 #reading-progress {
   position: fixed;
   top: 0;
   right: 0;
-  height: 3px;
+  height: 6px;
   z-index: 1031;
   pointer-events: none;
-  transform-origin: left;
-  background: linear-gradient(90deg, var(--link-color), var(--zt-lime, #317014));
+  background: color-mix(in srgb, var(--text-muted-color) 25%, var(--main-bg));
+
+  &::before {
+    content: '';
+    display: block;
+    height: 100%;
+    transform-origin: left;
+    transform: scaleX(var(--progress, 0));
+    background: linear-gradient(90deg, var(--link-color), var(--zt-lime, #317014));
+  }
 }
 
 body[sidebar-display] #reading-progress,

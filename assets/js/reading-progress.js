@@ -20,7 +20,7 @@
     if (bar.hidden) return;
     const fraction = Math.max(0, Math.min(1, offset / distance));
     bar.style.left = main.getBoundingClientRect().left + 'px';
-    bar.style.transform = 'scaleX(' + fraction + ')';
+    bar.style.setProperty('--progress', fraction);
     bar.setAttribute('aria-valuenow', Math.round(fraction * 100));
   }
 
