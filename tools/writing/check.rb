@@ -7,7 +7,7 @@ module Writing
   # Review the same source lines used by the exporter. Never fetch draft URLs.
   class Check
     SHARE_PAGE = %r{\Ahttps?://(?:www\.)?(?:tenor\.com/|giphy\.com/gifs/)}i
-    ATTRIBUTES = /^\s*\{:\s*.*\b(?:data-commands|data-label|file)\s*=/
+    ATTRIBUTES = /^\s*\{:\s*.*\b(?:data-commands|data-console|data-label|file)\s*=/
 
     def run(slug)
       puts "Checking #{slug}"
@@ -59,11 +59,20 @@ module Writing
       end
       if attrs.match?(ATTRIBUTES) && !attrs.rstrip.end_with?('}')
         error(line, 'Close the code block settings with }.')
+      elsif attrs.match?(ATTRIBUTES) && attrs.include?('data-console') && !attrs.include?('data-commands')
+        error(line, 'Mark console inputs with data-commands or use data-label for plain output.')
       elsif attrs.match?(ATTRIBUTES) && attrs.include?('data-commands')
         list = attrs[/\bdata-commands=(["'])(.*?)\1/, 2]
         unless list&.match?(/\A[1-9]\d*(?:, *[1-9]\d*)*\z/) &&
                list.split(',').all? { |n| n.to_i <= rows.length && !rows[n.to_i - 1].strip.empty? }
-          error(line, 'data-commands must list nonblank command lines in this block, e.g. "1,3".')
+          return error(line, 'data-commands must list nonblank command lines in this block, e.g. "1,3".')
+        end
+        if attrs.include?('data-console')
+          list.split(',').map(&:to_i).each do |n|
+            next if rows[n - 1].match?(/\A[^>\n]*>[ \t]+\S/)
+
+            note(line + n, 'Expected a console prompt ending in > and a space. Check the copy preview.')
+          end
         end
       elsif %w[bash sh shell powershell ps1 pwsh].include?(language) && !attrs.match?(ATTRIBUTES)
         note(line, 'Copy includes the entire block. For a transcript, mark the input lines with data-commands.')

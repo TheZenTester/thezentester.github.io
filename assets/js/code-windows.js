@@ -8,10 +8,13 @@
 
   // Only inspect author-marked input lines. A copied command must not include
   // its prompt, even when Rouge split the prompt into several colored tokens.
-  function markInput(row, defaultPrompt) {
-    const prompt = row.textContent.match(
-      /^(?:❯|\$|PS>|└─[$#]|\[~\]\$|(?:\([\w.-]+\) )?[\w.@-]+:\S*[$#]|sqlite>| +\.\.\.>) /
-    )?.[0];
+  const shellPrompt = /^(?:❯|\$|PS>|└─[$#]|\[~\]\$|(?:\([\w.-]+\) )?[\w.@-]+:\S*[$#]|sqlite>| +\.\.\.>) /;
+  // A pasted console prompt can change with the session. Stop at its first
+  // delimiter so any later ">" characters stay part of the input.
+  const consolePrompt = /^[^>\n]*>[ \t]+(?=\S)/;
+
+  function markInput(row, defaultPrompt, pattern) {
+    const prompt = row.textContent.match(pattern)?.[0];
     row.classList.add('command');
     row.dataset.prefix = prompt ? prompt.trimEnd() : defaultPrompt;
     if (row.dataset.prefix.length > 1) row.classList.add('with-context');
@@ -166,8 +169,9 @@
     const rows = splitLines(pre);
     if (!rows.length || [...commands].some(n => !rows[n - 1])) return;
 
-    let title = box.dataset.label || label.dataset.labelText;
-    if (!box.dataset.label && !box.hasAttribute('file')) {
+    const consoleName = box.dataset.console;
+    let title = consoleName || box.dataset.label || label.dataset.labelText;
+    if (!consoleName && !box.dataset.label && !box.hasAttribute('file')) {
       if (ps) title = 'PowerShell';
       else if (terminal) title = 'Bash';
       else if (http) title = pre.textContent.trimStart().startsWith('HTTP/') ? 'HTTP response' : 'HTTP request';
@@ -181,7 +185,8 @@
     rows.forEach((row, index) => {
       row.className = 'code-line';
       if (commands.has(index + 1)) {
-        markInput(row, ps ? 'PS>' : title === 'SQLite' ? 'sqlite>' : '$');
+        if (consoleName) markInput(row, '>', consolePrompt);
+        else markInput(row, ps ? 'PS>' : title === 'SQLite' ? 'sqlite>' : '$', shellPrompt);
         input.push(row.textContent);
         if (commands.size > 1) addCommandCopy(row, row.textContent, input.length);
       } else if (!terminal) {

@@ -136,6 +136,7 @@ examples below. In Source mode skip the outer tilde lines.
 | What readers should see | Language | Line immediately after the block |
 | --- | --- | --- |
 | Shell commands and output | `bash` or `powershell` | `{: data-commands="1,3" }` |
+| Pasted console with `>` prompts | `text` | `{: data-console="Sliver" data-commands="1,3" }` |
 | A named script | `python`, `bash` or another language | `{: file="example.py" }` |
 | An HTTP request or response | `http` | None |
 | Plain output with a custom title | `text` | `{: data-label="Output" }` |
@@ -171,6 +172,27 @@ C:\Users\ZenTester
 ```
 {: data-commands="1" }
 ~~~~
+
+#### Keep the console prompt visible
+
+Paste the transcript as-is. Set `data-console` to the name you want in the
+window title. Mark only the input lines, counting blank lines too.
+
+~~~~markdown
+```text
+[server] demo> help
+Available topics
+[server] demo (session) > version
+Version 1.0
+```
+{: data-console="Demo" data-commands="1,3" }
+~~~~
+
+Copy gives you `help` and `version` on separate lines. Each marked input
+keeps its own prompt on screen. Use this format when every input starts
+with a prompt ending in `>` followed by a space. The first such delimiter
+separates the prompt from the command. Later `>` characters stay in the
+command. For output alone use `{: data-label="Console output" }`.
 
 #### Copy the full script
 

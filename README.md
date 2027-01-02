@@ -80,6 +80,10 @@ date +%Y
 {: data-commands="1,3" }
 ~~~~
 
+For a [pasted console transcript](tools/writing/guide.md#keep-the-console-prompt-visible)
+with `>` prompts, use `text` and `{: data-console="Demo" data-commands="1,3" }`.
+The header shows the console name. Copy omits each marked line's prompt.
+
 Use `powershell` for a PowerShell prompt. For a complete transcript or other
 plain text, use `{: data-label="Output" }` without `data-commands`. Set
 `code_windows: false` in a post's front matter to keep Chirpy's original controls.

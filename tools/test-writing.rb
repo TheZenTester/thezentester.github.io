@@ -192,6 +192,24 @@ class WritingTest < Minitest::Test
     assert_includes run_post('check', 'test-my-lab'), '0 error(s)'
   end
 
+  def test_pasted_console_prompts
+    transcript = File.read(@note) + <<~NOTE
+      ```text
+      [server] demo> help
+      Output
+      [server] demo (session) > version
+      ```
+      {: data-console="Demo" data-commands="1,3" }
+    NOTE
+    File.write(@note, transcript)
+    refute_includes run_post('check'), 'Expected a console prompt'
+    assert_includes Writing::Draft.new('test-my-lab').convert('preview'), 'data-console="Demo" data-commands="1,3"'
+    File.write(@note, transcript.sub('1,3', '1,2'))
+    assert_includes run_post('check'), 'Expected a console prompt'
+    File.write(@note, transcript.sub(' data-commands="1,3"', ''))
+    assert_includes run_post('check', success: false), 'Mark console inputs'
+  end
+
   def test_check_reports_bad_fences_and_missing_files
     header = File.read(@note)
     File.write(@note, header + "```bash\npwd\n")

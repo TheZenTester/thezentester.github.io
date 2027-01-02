@@ -71,7 +71,7 @@ Lets setup a profile, for a HTTP stager (`--http`) specifying our Kali system (1
 
 [*] Saved new implant profile demo
 ```
-{: data-label="Console transcript" }
+{: data-console="Sliver" data-commands="1" }
 
 ### HTTP Listener Setup {#http-listener-setup}
 
@@ -98,7 +98,7 @@ Run the following command, specifying a local IP Address/Interface (`-L`), and a
 [*] Starting HTTP :8999 listener ...
 [*] Successfully started job #5
 ```
-{: data-label="Console transcript" }
+{: data-console="Sliver" data-commands="1" }
 
 ### Stage Listener Setup {#stage-listener-setup}
 
@@ -122,7 +122,7 @@ The command below shows us setting up a TCP stage listener on our Attacker IP In
 [*] Sliver name for profile demo: DISAPPOINTED_BLACKBOARD
 [*] Job 6 (tcp) started
 ```
-{: data-label="Console transcript" }
+{: data-console="Sliver" data-commands="1" }
 
 ### Jerbs (aka `jobs`) {#jerbs-aka-jobs}
 
@@ -138,7 +138,7 @@ Not a 100% accurate meme, but staying with the South Park theme.  It's not a req
  5    http   tcp        8999
  6    TCP    tcp        9999   demo (Sliver name: DISAPPOINTED_BLACKBOARD)
 ```
-{: data-label="Console transcript" }
+{: data-console="Sliver" data-commands="1" }
 
 ### Generate Stager {#generate-stager}
 
@@ -161,7 +161,7 @@ To continue with our stager, we'll generate a stager, on the local host and loca
 
 [*] Sliver implant stager saved to: /tmp/BAD_PURITAN
 ```
-{: data-label="Console transcript" }
+{: data-console="Sliver" data-commands="1" }
 
 > A Note on Formats - If you run `help generate stager` or `generate stager -h` within sliver, you'll see the types of output formats.  For sliver 1.5.42, that's: `bash c csharp dw dword hex java js_be js_le num perl pl powershell ps1 py python raw rb ruby sh vbapplication vbscript`. These output formats map identically to `msfvenom`.
 
@@ -270,7 +270,7 @@ Interact with the session to validate the host info.
 +-------------------------------------------+
 1 adapters not shown.
 ```
-{: data-label="Console transcript" }
+{: data-console="Sliver" data-commands="1,5" }
 
 ### JScript {#jscript}
 
