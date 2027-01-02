@@ -12,3 +12,6 @@
   <link rel="stylesheet" href="{{ '/assets/css/code-windows.css' | relative_url }}">
   <script defer src="{{ '/assets/js/code-windows.js' | relative_url }}"></script>
 {% endif %}
+{% if page.layout == 'post' %}
+  <script defer src="{{ '/assets/js/reading-progress.js' | relative_url }}"></script>
+{% endif %}

@@ -135,6 +135,25 @@
   }
 }
 
+// Reading progress is local to the current post and follows the article width.
+#reading-progress {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 3px;
+  z-index: 1031;
+  pointer-events: none;
+  transform-origin: left;
+  background: linear-gradient(90deg, var(--link-color), var(--zt-lime, #317014));
+}
+
+body[sidebar-display] #reading-progress,
+body:has(.code-window:popover-open) #reading-progress { display: none; }
+
+@media print {
+  #reading-progress { display: none; }
+}
+
 // Archives
 .content .post-timeline {
   --rail: 4.75rem;
