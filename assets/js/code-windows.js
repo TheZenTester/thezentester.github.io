@@ -56,6 +56,30 @@
     return button;
   }
 
+  function addCommandCopy(row, command, number) {
+    const label = 'Copy command ' + number;
+    let timer;
+    const button = control(label, 'copy', async () => {
+      clearTimeout(timer);
+      try {
+        await navigator.clipboard.writeText(command);
+        feedback('Copied command ' + number, 'check');
+      } catch {
+        feedback('Copy failed. Select the command to copy it manually.', 'triangle-exclamation');
+      }
+      timer = setTimeout(() => feedback(label, 'copy'), 2000);
+    });
+
+    function feedback(message, icon) {
+      button.title = message;
+      button.setAttribute('aria-label', message);
+      button.firstChild.className = 'fas fa-' + icon;
+    }
+
+    button.className = 'command-copy';
+    row.append(button);
+  }
+
   function addControls(box, header, copy) {
     const body = box.querySelector('.highlight');
     const controls = document.createElement('div');
@@ -159,6 +183,7 @@
       if (commands.has(index + 1)) {
         markInput(row, ps ? 'PS>' : title === 'SQLite' ? 'sqlite>' : '$');
         input.push(row.textContent);
+        if (commands.size > 1) addCommandCopy(row, row.textContent, input.length);
       } else if (!terminal) {
         row.dataset.prefix = String(index + 1);
       }
@@ -166,9 +191,10 @@
     // ClipboardJS prefers explicit text over the table. Prompts, line numbers
     // and soft wraps remain purely visual. Preserve the full original for files.
     copy.dataset.clipboardText = terminal ? input.join('\n') : source;
-    copy.title = terminal ? 'Copy ' + (input.length === 1 ? 'command' : 'commands') :
+    copy.title = terminal ? 'Copy ' + (input.length === 1 ? 'command' : 'all commands') :
       http ? 'Copy ' + title : 'Copy code';
     copy.setAttribute('aria-label', copy.title);
+    if (copy.hasAttribute('data-bs-original-title')) copy.dataset.bsOriginalTitle = copy.title;
     pre.replaceChildren(...rows);
     box.classList.add('code-window', terminal ? 'terminal' : 'numbered');
     box.style.setProperty('--gutter', (String(rows.length).length + 2) + 'ch');

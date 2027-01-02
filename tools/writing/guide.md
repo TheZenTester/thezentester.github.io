@@ -144,8 +144,10 @@ examples below. In Source mode skip the outer tilde lines.
 #### Copy commands only
 
 Count from 1 inside the block, including blank lines. Leave out prompts.
-The site adds the prompts and copies the marked lines together, separated
-by newlines. Use one block per command for separate copy buttons.
+The site adds prompts automatically. The header button copies the marked
+lines together, separated by newlines. If you mark multiple lines, a copy
+button beside each one lets readers copy it separately. Mark each line
+of a multiline command and use the header button to copy it as a unit.
 
 ~~~~markdown
 ```bash

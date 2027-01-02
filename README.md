@@ -66,7 +66,9 @@ responses keep their line numbers and copy in full. To display a filename,
 put `{: file="example.py" }` immediately below the closing fence.
 
 For a terminal session, mark the input lines with `data-commands`. Count from 1,
-including blank lines and output. The copy button copies just the marked lines.
+including blank lines and output. The header button copies the marked
+lines together. When two or more lines are marked, each has its own copy
+button too. Prompts and output stay out of the clipboard.
 
 ~~~~markdown
 ```bash
