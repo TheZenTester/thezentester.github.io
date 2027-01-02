@@ -96,4 +96,21 @@ plain text, use `{: data-label="Output" }` without `data-commands`. Set
   diff and build results before merging. Verify the [deployment](https://github.com/TheZenTester/thezentester.github.io/actions)
   after merging changes to the Pages workflow.
 
+### External link audit
+
+The [External link audit](https://github.com/TheZenTester/thezentester.github.io/actions/workflows/external-links.yml)
+runs on the first of each month at 16:17 UTC. For an extra check, select
+**Run workflow** on `main`. Open the run's **Summary** for links to the
+affected posts. Findings never block deployment or change posts.
+
+The audit checks outgoing links and media in the production post bodies and
+About page. It skips code samples, known lab domains, private addresses and
+nonstandard ports. Links to different sections of one page share a request.
+Check 404 and 410 results first. Other errors can come from rate limits,
+login requirements or bot filtering. Verify them in a browser before editing.
+
+To run locally from a fresh production build, use `./tools/test.sh` followed by
+`./tools/bundler exec ruby tools/audit-links.rb`. Run the offline tests with
+`./tools/bundler exec ruby tools/test-audit-links.rb`.
+
 [MIT license](LICENSE) · [Chirpy](https://github.com/cotes2020/jekyll-theme-chirpy)

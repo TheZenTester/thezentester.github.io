@@ -1,0 +1,38 @@
+name: External link audit
+
+on:
+  schedule:
+    - cron: "17 16 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: external-link-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+
+      - name: Test the link checker offline
+        run: bundle exec ruby tools/test-audit-links.rb
+
+      - name: Build published pages
+        run: bundle exec jekyll build
+        env:
+          JEKYLL_ENV: production
+
+      - name: Check outgoing links
+        run: bundle exec ruby tools/audit-links.rb >> "$GITHUB_STEP_SUMMARY"
