@@ -137,10 +137,11 @@
 
 // Keep the track visible across the content area as the reader scrolls.
 #reading-progress {
+  --readout-width: 3.75rem;
   position: fixed;
   top: 0;
-  right: 0;
-  height: 6px;
+  right: var(--readout-width);
+  height: 9px;
   z-index: 1031;
   pointer-events: none;
   background: color-mix(in srgb, var(--text-muted-color) 25%, var(--main-bg));
@@ -153,6 +154,26 @@
     transform: scaleX(var(--progress, 0));
     background: linear-gradient(90deg, var(--link-color), var(--zt-lime, #317014));
   }
+
+  // Share the accessible value so the number and the fill stay in sync.
+  &::after {
+    content: attr(aria-valuenow) '%';
+    position: absolute;
+    top: 0;
+    left: 100%;
+    width: var(--readout-width);
+    background: var(--zt-lime, #0056b2);
+    color: var(--main-bg);
+    border-bottom-left-radius: .55rem;
+    font: 700 1rem/1.625rem system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+}
+
+body:has(#reading-progress:not([hidden])) #topbar-wrapper {
+  padding-top: 1.125rem;
+  height: 4.125rem;
 }
 
 body[sidebar-display] #reading-progress,
