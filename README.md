@@ -113,6 +113,19 @@ nonstandard ports. Links to different sections of one page share a request.
 Check 404 and 410 results first. Other errors can come from rate limits,
 login requirements or bot filtering. Verify them in a browser before editing.
 
+To ignore a known dead link, copy its destination from the summary into
+[`tools/link-exceptions.yml`](tools/link-exceptions.yml) with a short reason.
+
+```yaml
+"https://example.org/old-file.zip": "Retired challenge download kept for historical context."
+```
+
+The exception skips that exact URL everywhere on the site, including links
+to sections of the same page. Other paths and query strings remain separate.
+The audit runs again when the list changes on `main`. Expand **Known exceptions**
+in the summary to check the result. Remove an entry to return to the usual
+audit rules. Known lab domains remain excluded.
+
 To run locally from a fresh production build, use `./tools/test.sh` followed by
 `./tools/bundler exec ruby tools/audit-links.rb`. Run the offline tests with
 `./tools/bundler exec ruby tools/test-audit-links.rb`.

@@ -1,6 +1,9 @@
 name: External link audit
 
 on:
+  push:
+    branches: [main]
+    paths: ["tools/link-exceptions.yml"]
   schedule:
     - cron: "17 16 1 * *"
   workflow_dispatch:

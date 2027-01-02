@@ -1,10 +1,12 @@
 # frozen_string_literal: true
 
+require "cgi"
 require "ipaddr"
 require "net/http"
 require "nokogiri"
 require "openssl"
 require "uri"
+require "yaml"
 
 module LinkAudit
   SITE = "https://thezentester.com"
@@ -20,6 +22,20 @@ module LinkAudit
   ].map { |range| IPAddr.new(range) }.freeze
 
   module_function
+
+  def exceptions(path = File.join(__dir__, "link-exceptions.yml"))
+    entries = YAML.safe_load_file(path, fallback: {})
+    raise ArgumentError, "Expected a mapping of URLs to reasons in #{path}" unless entries.is_a?(Hash)
+
+    entries.each do |url, reason|
+      uri = URI.parse(url.to_s)
+      unless uri.is_a?(URI::HTTP) && uri.host && !uri.fragment && !uri.userinfo &&
+             reason.is_a?(String) && !reason.strip.empty?
+        raise ArgumentError, "Use an exact HTTP(S) destination without a fragment and a reason in #{path}"
+      end
+    end
+    entries
+  end
 
   def links(root)
     sources = Hash.new { |hash, url| hash[url] = [] }
@@ -76,10 +92,12 @@ module LinkAudit
     end
   end
 
-  def check(url, fetch = method(:request))
+  def check(url, fetch = method(:request), except: {})
+    return :excepted if except.key?(url)
+
     uri = URI.parse(url)
     6.times do
-      return :skipped if skip?(uri)
+      return :skipped if skip?(uri) || except.key?(uri.to_s.split("#", 2).first)
 
       response = fetch.call(uri)
       return :skipped unless response
@@ -95,7 +113,7 @@ module LinkAudit
     e.class.name
   end
 
-  def audit(urls)
+  def audit(urls, except: {})
     queue = Queue.new
     urls.group_by { |url| url.split("/", 4)[2] }.each_value { |group| queue << group }
     queue.close
@@ -103,34 +121,44 @@ module LinkAudit
       Thread.new do
         results = {}
         while (group = queue.pop)
-          group.each { |url| results[url] = check(url) }
+          group.each { |url| results[url] = check(url, except: except) }
         end
         results
       end
     end.flat_map { |thread| thread.value.to_a }.to_h
   end
 
-  def report(sources, results)
-    findings = results.reject { |_, status| %i[ok skipped].include?(status) }
+  def report(sources, results, except: {}, output: $stdout)
+    findings = results.reject { |_, status| %i[ok skipped excepted].include?(status) }
     missing, review = findings.sort.partition { |_, status| %w[404 410].include?(status) }
-    puts "## External link audit", ""
-    puts "#{sources.size} destinations · #{results.values.count(:ok)} reachable · " \
-         "#{missing.size} likely missing · #{review.size} need review · #{results.values.count(:skipped)} skipped"
-    puts "", "Skipped links include lab examples and non-public destinations. Confirm findings in a browser before editing."
+    ignored = results.select { |_, status| status == :excepted }.keys.sort
+    output.puts "## External link audit", ""
+    output.puts "#{sources.size} destinations · #{results.values.count(:ok)} reachable · " \
+         "#{missing.size} likely missing · #{review.size} need review · #{results.values.count(:skipped)} skipped · " \
+         "#{ignored.size} #{ignored.one? ? 'exception' : 'exceptions'}"
+    output.puts "", "Skipped links include lab examples and non-public destinations. Confirm findings in a browser before editing."
     { "Likely missing" => missing, "Needs review" => review }.each do |title, rows|
       next if rows.empty?
 
-      puts "", "### #{title}", "", "| Result | Destination | Linked from |", "| --- | --- | --- |"
+      output.puts "", "### #{title}", "", "| Result | Destination | Linked from |", "| --- | --- | --- |"
       rows.each do |url, status|
         posts = sources.fetch(url).uniq.map { |path| "[#{path.split('/').last}](#{SITE}/#{path})" }
         label = url.gsub(/[|`\r\n]/) { |char| "%%%02X" % char.ord }
-        puts "| #{status} | `#{label}` | #{posts.join(', ')} |"
+        output.puts "| #{status} | `#{label}` | #{posts.join(', ')} |"
       end
+    end
+    unless ignored.empty?
+      output.puts "", "<details><summary>Known exceptions (#{ignored.size})</summary>", ""
+      ignored.each do |url|
+        output.puts "- `#{url.gsub('`', '%60')}` — #{CGI.escapeHTML(except.fetch(url))}"
+      end
+      output.puts "", "</details>"
     end
   end
 end
 
 if $PROGRAM_NAME == __FILE__
   sources = LinkAudit.links(ARGV.fetch(0, "_site"))
-  LinkAudit.report(sources, LinkAudit.audit(sources.keys))
+  exceptions = LinkAudit.exceptions
+  LinkAudit.report(sources, LinkAudit.audit(sources.keys, except: exceptions), except: exceptions)
 end

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "tmpdir"
+require "stringio"
 require_relative "audit-links"
 
 Dir.mktmpdir do |root|
@@ -49,6 +50,37 @@ end
 { "moved" => :ok, "missing" => "404", "blocked" => "403", "lab" => :skipped,
   "local" => :skipped, "timeout" => "Net::ReadTimeout" }.each do |path, expected|
   raise "Wrong result for #{path}" unless LinkAudit.check("https://external.example/#{path}", fetch) == expected
+end
+
+Dir.mktmpdir do |root|
+  url = "https://storage.googleapis.com/hhc22_player_assets/boriaArtifacts.zip"
+  file = File.join(root, "exceptions.yml")
+  File.write(file, %("#{url}": "Retired challenge download"\n))
+  exceptions = LinkAudit.exceptions(file)
+  never_fetch = ->(_) { raise "Requested an excluded link" }
+  raise "Missing exception" unless LinkAudit.check(url, never_fetch, except: exceptions) == :excepted
+
+  missing = ->(_) { Net::HTTPNotFound.new("1.1", "404", "Not Found") }
+  ["#{url}?v=2", "#{url}.other"].each do |other|
+    raise "Exception matched a different destination" unless LinkAudit.check(other, missing, except: exceptions) == "404"
+  end
+  redirect_to_exception = ->(uri) { uri.path == "/moved" ? redirect(url) : never_fetch.call(uri) }
+  result = LinkAudit.check("https://external.example/moved", redirect_to_exception, except: exceptions)
+  raise "Redirect followed to excluded link" unless result == :skipped
+
+  results = LinkAudit.audit([url], except: exceptions)
+  report = StringIO.new
+  LinkAudit.report({ url => ["posts/hhc-2022-web-ring-walkthrough/"] }, results, except: exceptions, output: report)
+  raise "Incorrect exception summary" unless report.string.include?("0 likely missing · 0 need review · 0 skipped · 1 exception")
+  raise "Missing exception reason" unless report.string.include?("Retired challenge download")
+
+  File.write(file, %("#{url}": ""\n))
+  begin
+    LinkAudit.exceptions(file)
+    raise "Accepted an empty reason"
+  rescue ArgumentError
+    # The configuration must include a reason for every entry.
+  end
 end
 
 puts "External link audit tests passed."
