@@ -135,39 +135,76 @@
   }
 }
 
-// Keep the track visible across the content area as the reader scrolls.
+// Chirpy already insets the page body. Fixed and sticky controls need their
+// own offset from the viewport, including when Safari changes its chrome.
+body:has(#reading-progress) {
+  --post-safe-top: env(safe-area-inset-top, 0px);
+  --readout-height: 1.625rem;
+  --post-controls-top: var(--post-safe-top);
+}
+
+body:has(#reading-progress:not([hidden])) {
+  --post-controls-top: calc(var(--post-safe-top) + var(--readout-height));
+}
+
 #reading-progress {
   --readout-width: 3.75rem;
   position: fixed;
   top: 0;
-  right: var(--readout-width);
-  height: 9px;
+  right: 0;
+  padding-top: var(--post-safe-top);
+  padding-right: calc(var(--readout-width) + env(safe-area-inset-right, 0px));
   z-index: 1031;
   pointer-events: none;
-  background: color-mix(in srgb, var(--text-muted-color) 25%, var(--main-bg));
+  background: var(--main-bg);
 
   &::before {
     content: '';
     display: block;
-    height: 100%;
-    transform-origin: left;
-    transform: scaleX(var(--progress, 0));
-    background: linear-gradient(90deg, var(--link-color), var(--zt-lime, #317014));
+    height: 9px;
+    background: linear-gradient(90deg, var(--link-color), var(--zt-lime, #317014))
+      left / calc(var(--progress, 0) * 100%) 100% no-repeat
+      color-mix(in srgb, var(--text-muted-color) 25%, var(--main-bg));
   }
 
   // Share the accessible value so the number and the fill stay in sync.
   &::after {
     content: attr(aria-valuenow) '%';
     position: absolute;
-    top: 0;
-    left: 100%;
+    top: var(--post-safe-top);
+    right: env(safe-area-inset-right, 0px);
     width: var(--readout-width);
     background: var(--zt-lime, #0056b2);
     color: var(--main-bg);
     border-bottom-left-radius: .55rem;
-    font: 700 1rem/1.625rem system-ui, sans-serif;
+    font: 700 1rem/var(--readout-height) system-ui, sans-serif;
     font-variant-numeric: tabular-nums;
     text-align: center;
+  }
+}
+
+// Match Chirpy's mobile/tablet TOC breakpoint. Keep the 9px track and
+// reserve the full badge height above the separate sticky contents row.
+@media (width < 1200px) {
+  #reading-progress {
+    height: var(--post-controls-top);
+  }
+
+  body:has(#reading-progress) {
+    #toc-bar:not(.invisible) {
+      top: var(--post-controls-top);
+      transition: none;
+    }
+
+    #toc-bar .toc-trigger {
+      flex-shrink: 0;
+      min-width: 44px;
+      min-height: 44px;
+    }
+
+    #toc-bar ~ .content :is(h2, h3, h4) {
+      scroll-margin-top: calc(var(--post-controls-top) + 3.5rem);
+    }
   }
 }
 
